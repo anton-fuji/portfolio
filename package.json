@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "type": "module",
-  "packageManager": "pnpm@11.28.11",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
     "node": "^24.22.1"
   },
@@ -39,7 +39,7 @@
     "@vitejs/plugin-react": "^5.2.0",
     "esbuild": "^0.28.1",
     "lefthook": "^2.1.10",
-    "oxfmt": "^0.78.0",
+    "oxfmt": "^0.80.0",
     "oxlint": "^1.76.0",
     "tailwindcss": "^4.1.4",
     "typescript": "^7.0.2",
