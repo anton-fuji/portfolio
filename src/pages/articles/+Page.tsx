@@ -16,7 +16,7 @@ function Page() {
     <>
       <BackgroundGlobe />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 font-geist sm:px-8 lg:px-10 lg:py-24">
-        <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.045em] text-face">
+        <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.01em] text-face">
           Articles
         </h1>
 
@@ -29,7 +29,7 @@ function Page() {
                 <div>
                   <h2
                     id={`articles-${key}`}
-                    className="inline-flex items-center gap-3 text-2xl font-semibold tracking-[-0.03em] text-face"
+                    className="inline-flex items-center gap-3 font-display text-2xl tracking-[-0.01em] text-face"
                   >
                     <Icon className="h-6 w-6 text-face/70 [&_path]:fill-current" />
                     {key}

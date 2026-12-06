@@ -58,7 +58,7 @@ const SkillSection: FC = () => {
     <section aria-labelledby="skills-title" className="px-4 sm:px-8 lg:px-10">
       <h2
         id="skills-title"
-        className="text-[clamp(2rem,4.5vw,3rem)] font-bold leading-none tracking-[-0.04em] text-face"
+        className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-none tracking-[-0.01em] text-face"
       >
         {t.home.stackTitle}
       </h2>
