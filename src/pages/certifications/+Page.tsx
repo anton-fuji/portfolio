@@ -64,24 +64,24 @@ function Page() {
                   {category}
                 </h2>
 
-                <ul className="mt-6 border-t border-face/12">
+                <ul className="pop-list mt-6 border-t border-face/12">
                   {certs.map((cert) => {
                     const name = text(cert.name);
                     const row = (
                       <>
-                        {cert.imageUrl ? (
-                          <img
-                            src={cert.imageUrl}
-                            alt=""
-                            width={48}
-                            height={48}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-12 w-12 shrink-0 object-contain"
-                          />
-                        ) : null}
-                        <span className="min-w-0 flex-1 text-base leading-snug text-face/85 sm:text-lg">
-                          {name}
+                        <span className="pop-row__title flex items-center gap-4 sm:gap-5">
+                          {cert.imageUrl ? (
+                            <img
+                              src={cert.imageUrl}
+                              alt=""
+                              width={48}
+                              height={48}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-12 w-12 shrink-0 object-contain"
+                            />
+                          ) : null}
+                          <span className="min-w-0 text-base leading-snug sm:text-lg">{name}</span>
                         </span>
                         <time
                           dateTime={cert.date}
@@ -93,13 +93,13 @@ function Page() {
                     );
 
                     return (
-                      <li key={`${name}-${cert.date}`} className="border-b border-face/12">
+                      <li key={`${name}-${cert.date}`} className="pop-row border-b border-face/12">
                         {cert.credentialUrl ? (
                           <a
                             href={cert.credentialUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex items-center gap-4 py-4 transition-colors hover:[&>span]:text-face sm:gap-5 ${focusRing}`}
+                            className={`flex items-center gap-4 py-4 sm:gap-5 ${focusRing}`}
                           >
                             {row}
                           </a>

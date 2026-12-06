@@ -36,17 +36,20 @@ function Page() {
                   </h2>
                 </div>
 
-                <ul className="mt-6 border-t border-face/12">
+                <ul className="pop-list mt-6 border-t border-face/12">
                   {items.map((article) => (
-                    <li key={article.url} className="border-b border-face/12">
+                    <li key={article.url} className="pop-row border-b border-face/12">
                       <a
                         href={article.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group block py-5 ${focusRing}`}
+                        className={`flex items-center gap-6 py-5 ${focusRing}`}
                       >
-                        <span className="text-base leading-relaxed text-face/80 transition-colors group-hover:text-face sm:text-lg">
+                        <span className="pop-row__title text-base leading-relaxed sm:text-lg">
                           {article.title}
+                        </span>
+                        <span className="pop-row__arrow" aria-hidden="true">
+                          ↗
                         </span>
                       </a>
                     </li>
