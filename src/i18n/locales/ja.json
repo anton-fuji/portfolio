@@ -22,22 +22,9 @@
   "projects": {
     "categories": "プロジェクトカテゴリ",
     "all": "All",
-    "table": {
-      "name": "Name",
-      "repo": "Repo",
-      "type": "Type",
-      "output": "Output"
-    },
     "contributionTitle": "My Deep Work",
     "contributionChartAlt": "GitHubコントリビューショングラフ",
-    "contributionFallback": "グラフを読み込めませんでした。",
-    "kinds": {
-      "CLI Tool": "CLI Tool",
-      "Web App": "Web App",
-      "Environment": "Environment",
-      "Portfolio": "Portfolio",
-      "Team Project": "Team Project"
-    }
+    "contributionFallback": "グラフを読み込めませんでした。"
   },
   "certifications": {
     "title": "Certifications"
