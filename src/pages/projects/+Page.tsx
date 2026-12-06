@@ -5,7 +5,7 @@ import BackgroundGlobe from "../../components/BackgroundGlobe";
 import { useTranslation } from "../../i18n";
 import type { Data } from "./+data";
 import GitHubContributions from "./contributions/GitHubContributions";
-import ProjectProcessRow from "./ProjectProcessRow";
+import ProjectRow from "./ProjectRow";
 import projectGroups from "./Projects";
 
 export { Page };
@@ -14,17 +14,6 @@ function Page() {
   const initialContributions = useData<Data>();
   const [selectedGroupSlug, setSelectedGroupSlug] = useState<string>("all");
   const { t } = useTranslation();
-  const projectOffsets = new Map<string, number>();
-  let projectOffset = 0;
-
-  for (const group of projectGroups) {
-    projectOffsets.set(group.slug, projectOffset);
-    projectOffset += group.projects.length;
-  }
-  const totalProjectCount = projectGroups.reduce(
-    (count, group) => count + group.projects.length,
-    0,
-  );
   const visibleGroups =
     selectedGroupSlug === "all"
       ? projectGroups
@@ -40,19 +29,17 @@ function Page() {
         <div className="mx-auto max-w-6xl space-y-14">
           <GitHubContributions initialData={initialContributions} />
 
-          <div className="project-editor-workspace">
+          <div>
             <section aria-label={t.projects.categories}>
-              <ul className="project-editor-tabs font-geist">
+              <ul className="project-filter">
                 <li>
                   <button
                     type="button"
                     onClick={() => setSelectedGroupSlug("all")}
                     aria-pressed={selectedGroupSlug === "all"}
-                    className="project-editor-tab"
-                    data-active={selectedGroupSlug === "all"}
+                    className="project-filter__button"
                   >
-                    <span>All</span>
-                    <span className="project-editor-tab__count">{totalProjectCount}</span>
+                    {t.projects.all}
                   </button>
                 </li>
                 {projectGroups.map((group) => (
@@ -61,54 +48,38 @@ function Page() {
                       type="button"
                       onClick={() => selectGroup(group.slug)}
                       aria-pressed={selectedGroupSlug === group.slug}
-                      className="project-editor-tab"
-                      data-active={selectedGroupSlug === group.slug}
+                      className="project-filter__button"
                     >
-                      <span className="project-editor-tab__icon">{group.icon}</span>
-                      <span>{group.name}</span>
-                      <span className="project-editor-tab__count">{group.projects.length}</span>
+                      {group.name}
                     </button>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <div className="project-editor-content">
+            <div className="mt-12 flex flex-col gap-16 lg:gap-20">
               {visibleGroups.map((group) => (
                 <section
                   key={group.name}
                   id={group.slug}
-                  className="project-editor-file-panel relative scroll-mt-24 overflow-hidden font-mono"
+                  aria-labelledby={`projects-${group.slug}`}
+                  className="scroll-mt-24"
                 >
-                  <div className="flex items-center gap-3 px-4 py-2">
-                    <span className="project-section-icon">{group.icon}</span>
-                    <h2 className="truncate font-mono text-sm font-semibold text-face sm:text-base">
-                      {group.name}
-                    </h2>
-                  </div>
+                  <h2
+                    id={`projects-${group.slug}`}
+                    className="inline-flex items-center gap-3 font-display text-2xl tracking-[-0.01em] text-face"
+                  >
+                    <span className="project-group-icon" aria-hidden="true">
+                      {group.icon}
+                    </span>
+                    {group.name}
+                  </h2>
 
-                  <div className="project-editor-file-body">
-                    <div className="project-file-list">
-                      <div className="project-file-list__header hidden sm:grid">
-                        <span>PID</span>
-                        <span>State</span>
-                        <span>{t.projects.table.name}</span>
-                        <span>{t.projects.table.type}</span>
-                        <span>{t.projects.table.output}</span>
-                        <span />
-                      </div>
-                      <div className="project-file-list__rows">
-                        {group.projects.map((proj, projectIndex) => (
-                          <ProjectProcessRow
-                            key={proj.githuburl}
-                            project={proj}
-                            accent={group.accent}
-                            index={(projectOffsets.get(group.slug) ?? 0) + projectIndex}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <ul className="pop-list mt-6 border-t border-face/12">
+                    {group.projects.map((proj) => (
+                      <ProjectRow key={proj.githuburl} project={proj} />
+                    ))}
+                  </ul>
                 </section>
               ))}
             </div>

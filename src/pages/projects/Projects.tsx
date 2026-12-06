@@ -9,7 +9,6 @@ import type { LocalizedText } from "../../i18n";
 export interface ProjectGroup {
   name: string;
   slug: string;
-  accent: string;
   icon: ReactNode;
   projects: Project[];
 }
@@ -27,7 +26,6 @@ export const projectGroups: ProjectGroup[] = [
   {
     name: "Go",
     slug: "go",
-    accent: "from-face/70 via-face/40 to-face/10",
     icon: <FaGolang size={30} />,
     projects: [
       {
@@ -79,7 +77,6 @@ export const projectGroups: ProjectGroup[] = [
   {
     name: "Lua",
     slug: "lua",
-    accent: "from-face/70 via-face/40 to-face/10",
     icon: <SiLua size={30} />,
     projects: [
       {
@@ -98,7 +95,6 @@ export const projectGroups: ProjectGroup[] = [
   {
     name: "Zig",
     slug: "zig",
-    accent: "from-face/70 via-face/40 to-face/10",
     icon: <SiZig size={30} />,
     projects: [
       {
@@ -117,7 +113,6 @@ export const projectGroups: ProjectGroup[] = [
   {
     name: "TypeScript",
     slug: "typescript",
-    accent: "from-face/70 via-face/40 to-face/10",
     icon: <BiLogoTypescript size={30} />,
     projects: [
       {
@@ -136,7 +131,6 @@ export const projectGroups: ProjectGroup[] = [
   {
     name: "Astro",
     slug: "astro",
-    accent: "from-face/70 via-face/40 to-face/10",
     icon: <SiAstro size={30} />,
     projects: [
       {

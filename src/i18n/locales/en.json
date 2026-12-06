@@ -22,22 +22,9 @@
   "projects": {
     "categories": "Project categories",
     "all": "All",
-    "table": {
-      "name": "Name",
-      "repo": "Repo",
-      "type": "Type",
-      "output": "Output"
-    },
     "contributionTitle": "My Deep Work",
     "contributionChartAlt": "GitHub contribution graph",
-    "contributionFallback": "The graph could not be loaded.",
-    "kinds": {
-      "CLI Tool": "CLI Tool",
-      "Web App": "Web App",
-      "Environment": "Environment",
-      "Portfolio": "Portfolio",
-      "Team Project": "Team Project"
-    }
+    "contributionFallback": "The graph could not be loaded."
   },
   "certifications": {
     "title": "Certifications"
