@@ -69,8 +69,8 @@ const BackgroundGlobe: React.FC = () => {
             scale: 1.0,
             scaleMobile: 1.0,
             // 黒基調に合わせ、アイコンの影色 (#dcd5cf) を暗く落としたグレーで描く。
-            color: 0x1a1918,
-            color2: 0x45423f,
+            color: 0x26231f,
+            color2: 0x58544f,
             size: 1.2,
             backgroundColor: 0x0a0a0a,
             points: 12.0,
