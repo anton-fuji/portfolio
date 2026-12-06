@@ -92,8 +92,8 @@ a:hover {
 }
 
 .language-toggle__label {
-  color: rgba(243, 240, 235, 0.58);
-  font-size: 0.66rem;
+  color: rgba(243, 240, 235, 0.65);
+  font-size: 0.72rem;
   font-weight: 650;
 }
 
@@ -107,8 +107,8 @@ a:hover {
 .language-toggle__next {
   max-width: 0;
   overflow: hidden;
-  color: rgba(243, 240, 235, 0.58);
-  font-size: 0.66rem;
+  color: rgba(243, 240, 235, 0.65);
+  font-size: 0.72rem;
   font-weight: 650;
   opacity: 0;
   white-space: nowrap;
@@ -616,9 +616,9 @@ a:hover {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
-  color: rgba(243, 240, 235, 0.55);
+  color: rgba(243, 240, 235, 0.65);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -714,7 +714,7 @@ a:hover {
 }
 
 .cert-orbit {
-  --orbit-size: min(34rem, 88vw);
+  --orbit-size: min(34rem, 78vw);
   --sat-size: clamp(2.6rem, 7vw, 3.5rem);
   --orbit-period: 70s;
   position: relative;
@@ -810,10 +810,17 @@ a:hover {
   filter: none;
 }
 
+/* ホバーできないタッチ端末では、最初から色付きで見せる */
+@media (hover: none) {
+  .cert-orbit__face img {
+    filter: none;
+  }
+}
+
 .cert-orbit__initials {
   color: rgba(243, 240, 235, 0.8);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
 }
 
@@ -842,9 +849,9 @@ a:hover {
 }
 
 .cert-orbit__code {
-  color: rgba(243, 240, 235, 0.4);
+  color: rgba(243, 240, 235, 0.62);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
@@ -924,8 +931,9 @@ a:hover {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* 暗くしても本文のコントラスト比 4.5:1 を割らない程度に留める */
   .pop-list:has(.pop-row:hover) .pop-row:not(:hover) {
-    opacity: 0.6;
+    opacity: 0.72;
   }
 
   /* 少し行き過ぎて戻るばねのような動き */
@@ -970,7 +978,7 @@ a:hover {
 .project-filter__button {
   position: relative;
   padding: 0.35rem 0;
-  color: rgba(243, 240, 235, 0.45);
+  color: rgba(243, 240, 235, 0.62);
   font-size: 0.95rem;
   transition: color 0.2s ease;
 }

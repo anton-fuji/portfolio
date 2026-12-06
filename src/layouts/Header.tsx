@@ -216,7 +216,7 @@ export default function Header() {
 
             <div className="border-face/10 border-t pt-5">
               <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-face/45 uppercase">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.22em] text-face/60 uppercase">
                   Language
                 </span>
                 <LanguageToggle />

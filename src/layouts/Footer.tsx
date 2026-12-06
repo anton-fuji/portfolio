@@ -35,7 +35,7 @@ const Footer: React.FC = () => {
   return (
     <footer
       ref={footerRef}
-      className="relative z-10 border-face/8 border-t bg-ink/60 py-8 text-face/45"
+      className="relative z-10 border-face/8 border-t bg-ink/60 py-8 text-face/60"
     >
       <div
         aria-hidden="true"
