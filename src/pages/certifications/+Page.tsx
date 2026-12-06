@@ -85,7 +85,7 @@ function Page() {
                         </span>
                         <time
                           dateTime={cert.date}
-                          className="shrink-0 text-sm tabular-nums text-face/45"
+                          className="shrink-0 text-sm tabular-nums text-face/60"
                         >
                           {formatCertificationDate(cert.date, language)}
                         </time>

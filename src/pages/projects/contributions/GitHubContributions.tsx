@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useTranslation } from "../../../i18n";
 import {
@@ -117,6 +117,13 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
     });
   };
 
+  // 狭い画面ではグラフが横にはみ出すので、最新の月が見える右端から表示する
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = scrollRef.current;
+    if (node) node.scrollLeft = node.scrollWidth;
+  }, [selectedYear, activityData.status]);
+
   useEffect(() => {
     const controller = new AbortController();
 
@@ -153,16 +160,19 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_10rem]">
         <div className="min-w-0">
-          <p aria-live="polite" className="mb-4 text-lg font-medium text-face/50">
-            {activityData.status === "ready" ? contributionCount.toLocaleString("en-US") : "—"}{" "}
-            contributions in {selectedYear}
-          </p>
+          {/* 取得に失敗したときは件数の行を出さず、下のフォールバック文だけにする */}
+          {activityData.status !== "error" && (
+            <p aria-live="polite" className="mb-4 text-lg font-medium text-face/60">
+              {activityData.status === "ready" ? contributionCount.toLocaleString("en-US") : "—"}{" "}
+              contributions in {selectedYear}
+            </p>
+          )}
           {activityData.status === "error" ? (
-            <p role="status" className="py-14 text-center text-sm text-face/50">
+            <p role="status" className="py-14 text-center text-sm text-face/60">
               {t.projects.contributionFallback}
             </p>
           ) : (
-            <div className="overflow-x-auto py-2">
+            <div ref={scrollRef} className="overflow-x-auto py-2">
               <div
                 role="img"
                 aria-label={`${t.projects.contributionChartAlt} ${selectedYear}`}
@@ -172,7 +182,7 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
                 <div
                   aria-hidden="true"
                   style={gridStyle}
-                  className="mb-4 grid gap-x-1 text-xs text-face/50"
+                  className="mb-4 grid gap-x-1 text-xs text-face/60"
                 >
                   <span />
                   {weeks.map((week, weekIndex) => {
@@ -197,7 +207,7 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
                 <div aria-hidden="true" className="space-y-1">
                   {weekdays.map((weekday, dayIndex) => (
                     <div key={dayIndex} style={gridStyle} className="grid items-center gap-x-1">
-                      <span className="pr-1 text-right text-xs text-face/50">{weekday}</span>
+                      <span className="pr-1 text-right text-xs text-face/60">{weekday}</span>
                       {weeks.map((week, weekIndex) => {
                         const day = week[dayIndex];
                         const color = day?.isInYear ? levelColors[day.level] : "bg-transparent";
@@ -241,7 +251,7 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
                 className={`min-w-14 rounded-md px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush disabled:cursor-wait ${
                   isSelected
                     ? "bg-face text-ink"
-                    : "text-face/50 hover:bg-face/[0.06] hover:text-face"
+                    : "text-face/60 hover:bg-face/[0.06] hover:text-face"
                 }`}
               >
                 {year}
