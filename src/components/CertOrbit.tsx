@@ -44,7 +44,7 @@ const CertOrbit: FC = () => {
       </div>
 
       <span className="cert-orbit__core">
-        <span className="cert-orbit__code">S-01 · {String(count).padStart(2, "0")} in orbit</span>
+        <span className="cert-orbit__code">{String(count).padStart(2, "0")} in orbit</span>
         <span className="cert-orbit__title">
           {t.home.certsTitle}
           <span className="cert-orbit__arrow" aria-hidden="true">

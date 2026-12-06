@@ -21,6 +21,7 @@ import {
   SiVite,
 } from "react-icons/si";
 
+import { type Constellation, CONSTELLATIONS } from "../mydata/constellations";
 import { SKILL_LAYERS } from "../mydata/data";
 import type { TechName } from "../types";
 
@@ -45,7 +46,7 @@ const techIcons = {
   Vite: SiVite,
 } satisfies Record<TechName, IconType>;
 
-// 星図の座標系。SSR とクライアントで同じ配置になるよう、乱数はカテゴリ名から決定的に作る。
+// 星図の座標系。各カテゴリは実在の星座の形で描き、合わないときだけカテゴリ名から決定的な乱数で並べる。
 const VIEW_W = 1000;
 const VIEW_H = 500;
 const CLUSTER_RADIUS = 80;
@@ -60,7 +61,9 @@ const CLUSTER_CENTERS = [
   [700, 365],
 ] as const;
 
-type Star = { tech: TechName; x: number; y: number };
+type Point = { x: number; y: number };
+type Star = Point & { tech: TechName; flip?: boolean };
+type Layout = { stars: Star[]; extras: Point[]; path: string };
 
 const hash = (value: string) => {
   let h = 2166136261;
@@ -100,6 +103,49 @@ const toPath = (stars: Star[]) =>
 
 const average = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
 
+// 赤経・赤緯を平面に投影し、(cx, cy) を中心に maxW × maxH へ収める
+const projectConstellation = (
+  sky: Constellation,
+  skills: readonly TechName[],
+  cx: number,
+  cy: number,
+  maxW: number,
+  maxH: number,
+): Layout | null => {
+  if (sky.slots.length < skills.length) return null;
+  const dec0 = average(sky.stars.map((star) => star.dec));
+  const ra0 = average(sky.stars.map((star) => star.ra));
+  // 赤経は東（左）向きに増えるので反転する
+  const k = Math.cos((dec0 * Math.PI) / 180) * 15;
+  const raw = sky.stars.map((star) => ({ x: -(star.ra - ra0) * k, y: -(star.dec - dec0) }));
+  const xs = raw.map((point) => point.x);
+  const ys = raw.map((point) => point.y);
+  const [minX, maxX, minY, maxY] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
+  const scale = Math.min(maxW / (maxX - minX || 1), maxH / (maxY - minY || 1));
+  const points = raw.map((point) => ({
+    x: cx + (point.x - (minX + maxX) / 2) * scale,
+    y: cy + (point.y - (minY + maxY) / 2) * scale,
+  }));
+  const used = new Set(sky.slots.slice(0, skills.length));
+  const f = (value: number) => value.toFixed(1);
+  return {
+    stars: skills.map((tech, i) => ({
+      tech,
+      ...points[sky.slots[i]],
+      flip: sky.flipLabels?.includes(sky.slots[i]),
+    })),
+    extras: points.filter((_, i) => !used.has(i)),
+    path: sky.lines
+      .map(([a, b]) => `M${f(points[a].x)} ${f(points[a].y)} L${f(points[b].x)} ${f(points[b].y)}`)
+      .join(" "),
+  };
+};
+
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
 const backgroundRand = seeded(hash("fuji.site/sky"));
@@ -113,19 +159,28 @@ const BACKGROUND_STARS = Array.from({ length: 220 }, () => ({
   o: 0.12 + backgroundRand() * 0.4,
 }));
 
-const CONSTELLATIONS = SKILL_LAYERS.map((layer, i) => {
+const CHART = SKILL_LAYERS.map((layer, i) => {
   const [cx, cy] = CLUSTER_CENTERS[i % CLUSTER_CENTERS.length];
+  const sky = layer.constellation ? CONSTELLATIONS[layer.constellation] : undefined;
+  const place = (x: number, y: number, r: number): Layout => {
+    const projected = sky && projectConstellation(sky, layer.skills, x, y, r * 2.2, r * 1.5);
+    if (projected) return projected;
+    const stars = layoutStars(layer.name, layer.skills, x, y, r);
+    return { stars, extras: [], path: toPath(stars) };
+  };
+  const chart = place(cx, cy, CLUSTER_RADIUS);
+  const ys = [...chart.stars, ...chart.extras].map((point) => point.y);
   return {
     name: layer.name,
     index: i,
     cx,
     cy,
-    stars: layoutStars(layer.name, layer.skills, cx, cy, CLUSTER_RADIUS),
-    mini: layoutStars(layer.name, layer.skills, 60, 40, 30),
+    sky,
+    chart,
+    top: Math.min(...ys),
+    mini: place(60, 40, 30),
   };
 });
-
-const code = (index: number) => `C-${String(index + 1).padStart(2, "0")}`;
 
 const StarChart: FC = () => {
   const chartRef = useRef<HTMLDivElement>(null);
@@ -199,7 +254,7 @@ const StarChart: FC = () => {
             </svg>
           </div>
 
-          {CONSTELLATIONS.map((c) => {
+          {CHART.map((c) => {
             const box = {
               x: c.cx - CLUSTER_RADIUS - BOX_PAD_X,
               y: c.cy - CLUSTER_RADIUS - BOX_PAD_Y,
@@ -211,6 +266,7 @@ const StarChart: FC = () => {
                 key={c.name}
                 aria-label={c.name}
                 className="star-chart__cluster"
+                data-mine={c.sky?.mine || undefined}
                 style={{
                   left: pct(box.x, VIEW_W),
                   top: pct(box.y, VIEW_H),
@@ -224,12 +280,21 @@ const StarChart: FC = () => {
                   aria-hidden="true"
                 >
                   <path
-                    d={toPath(c.stars)}
+                    d={c.chart.path}
                     pathLength={1}
                     className="star-chart__line"
                     style={{ transitionDelay: `${0.2 + c.index * 0.18}s` }}
                   />
-                  {c.stars.map((star, i) => (
+                  {c.chart.extras.map((point) => (
+                    <circle
+                      key={`${point.x}-${point.y}`}
+                      cx={point.x}
+                      cy={point.y}
+                      r={1.6}
+                      className="star-chart__extra"
+                    />
+                  ))}
+                  {c.chart.stars.map((star, i) => (
                     <g key={star.tech}>
                       <circle cx={star.x} cy={star.y} r={9} className="star-chart__halo" />
                       <circle
@@ -245,21 +310,20 @@ const StarChart: FC = () => {
                 <p
                   className="star-chart__name"
                   style={{
-                    left: pct(average(c.stars.map((star) => star.x)) - box.x, box.w),
-                    top: pct(Math.min(...c.stars.map((star) => star.y)) - box.y - 34, box.h),
+                    left: pct(c.cx - box.x, box.w),
+                    top: pct(c.top - box.y - 34, box.h),
                   }}
                 >
-                  <span>{code(c.index)}</span>
                   {c.name}
                 </p>
                 <ul>
-                  {c.stars.map((star) => {
+                  {c.chart.stars.map((star) => {
                     const Icon = techIcons[star.tech];
                     return (
                       <li
                         key={star.tech}
                         className="star-chart__label"
-                        data-side={star.x >= c.cx ? "right" : "left"}
+                        data-side={star.x >= c.cx !== Boolean(star.flip) ? "right" : "left"}
                         style={{
                           left: pct(star.x - box.x, box.w),
                           top: pct(star.y - box.y, box.h),
@@ -279,22 +343,29 @@ const StarChart: FC = () => {
 
       {/* lg 未満: カテゴリごとの小さな星座とリスト */}
       <dl className="mt-10 grid gap-3 lg:hidden">
-        {CONSTELLATIONS.map((c) => (
-          <div key={c.name} className="star-chart-row">
+        {CHART.map((c) => (
+          <div key={c.name} className="star-chart-row" data-mine={c.sky?.mine || undefined}>
             <svg viewBox="0 0 120 80" className="star-chart-row__sky" aria-hidden="true">
-              <path d={toPath(c.mini)} className="star-chart-row__line" />
-              {c.mini.map((star) => (
+              <path d={c.mini.path} className="star-chart-row__line" />
+              {c.mini.extras.map((point) => (
+                <circle
+                  key={`${point.x}-${point.y}`}
+                  cx={point.x}
+                  cy={point.y}
+                  r={1}
+                  fill="#f3f0eb"
+                  opacity={0.4}
+                />
+              ))}
+              {c.mini.stars.map((star) => (
                 <circle key={star.tech} cx={star.x} cy={star.y} r={1.8} fill="#f3f0eb" />
               ))}
             </svg>
             <div className="min-w-0">
-              <dt className="star-chart__name">
-                <span>{code(c.index)}</span>
-                {c.name}
-              </dt>
+              <dt className="star-chart__name">{c.name}</dt>
               <dd>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
-                  {c.stars.map(({ tech }) => {
+                  {c.chart.stars.map(({ tech }) => {
                     const Icon = techIcons[tech];
                     return (
                       <li key={tech} className="inline-flex items-center gap-1.5 text-sm text-face">

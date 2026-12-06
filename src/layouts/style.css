@@ -844,6 +844,7 @@ a:hover {
 .star-chart__name {
   position: absolute;
   display: flex;
+  align-items: baseline;
   gap: 0.6rem;
   color: rgba(243, 240, 235, 0.55);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -855,8 +856,13 @@ a:hover {
   transition: color 0.3s ease;
 }
 
-.star-chart__name span {
-  color: rgba(243, 240, 235, 0.28);
+/* ふたご座（自分の星座）の線だけ、淡いピンクを灯す */
+[data-mine] .star-chart__line {
+  stroke: rgba(233, 210, 203, 0.55);
+}
+
+.star-chart__extra {
+  fill: rgba(243, 240, 235, 0.45);
 }
 
 .star-chart__cluster:hover .star-chart__name {
