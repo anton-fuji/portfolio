@@ -14,7 +14,7 @@ const Profile: FC = () => {
       <Avatar className="w-full max-w-[15rem] rounded-[2.5rem] sm:max-w-[19rem] lg:order-2 lg:max-w-none lg:rounded-[3.5rem]" />
 
       <div className="flex flex-col items-start gap-8">
-        <h1 className="font-extrabold text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.9] tracking-[-0.055em] text-face">
+        <h1 className="font-display text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.9] tracking-[-0.01em] text-face">
           {firstName}
           <br />
           {lastName.join(" ")}

@@ -48,9 +48,17 @@ export const PERSONAL_INFO = {
 };
 
 export const SKILL_LAYERS: SkillLayer[] = [
-  { name: "Languages", skills: ["Go", "Rust", "TypeScript"] },
-  { name: "Cloud & Infra", skills: ["GCP", "AWS", "Terraform", "Docker", "GitHub Actions"] },
-  { name: "Data", skills: ["PostgreSQL", "Turso"] },
-  { name: "Tooling", skills: ["Linux", "Nix", "Neovim", "Claude Code", "Codex"] },
-  { name: "Frontend", skills: ["React", "Tailwind CSS", "Vite"] },
+  { name: "Languages", skills: ["Go", "Rust", "TypeScript"], constellation: "gemini" },
+  {
+    name: "Cloud & Infra",
+    skills: ["GCP", "AWS", "Terraform", "Docker", "GitHub Actions"],
+    constellation: "carina",
+  },
+  { name: "Data", skills: ["PostgreSQL", "Turso"], constellation: "aquarius" },
+  {
+    name: "Tooling",
+    skills: ["Linux", "Nix", "Neovim", "Claude Code", "Codex"],
+    constellation: "lyra",
+  },
+  { name: "Frontend", skills: ["React", "Tailwind CSS", "Vite"], constellation: "pictor" },
 ];

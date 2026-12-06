@@ -733,3 +733,397 @@ a:hover {
     animation: none;
   }
 }
+
+/* Skills: 枠を持たない星図。座標と配置は StarChart.tsx、見た目はここで持つ */
+.star-chart {
+  position: relative;
+}
+
+/* 背景の星。端は楕円マスクでページに溶かし、カーソル周りだけレンズのように明るくする */
+.star-chart__sky {
+  position: absolute;
+  pointer-events: none;
+  mask-image:
+    radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%),
+    radial-gradient(
+      circle 200px at var(--lens-x, 50%) var(--lens-y, 50%),
+      #000 0%,
+      rgba(0, 0, 0, 0.32) 100%
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.star-chart__sky:not([data-lens]) {
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+}
+
+/* レンズの縁: 細いリングがカーソルに付いてくる */
+.star-chart__sky::after {
+  position: absolute;
+  top: var(--lens-y, 50%);
+  left: var(--lens-x, 50%);
+  width: 220px;
+  height: 220px;
+  content: "";
+  border: 1px solid rgba(243, 240, 235, 0.08);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 240, 235, 0.035), transparent 70%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.star-chart__sky[data-lens]::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.star-chart__cluster {
+  transition: opacity 0.35s ease;
+}
+
+.star-chart:has(.star-chart__cluster:hover) .star-chart__cluster:not(:hover) {
+  opacity: 0.22;
+}
+
+.star-chart__line {
+  fill: none;
+  stroke: rgba(243, 240, 235, 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1),
+    stroke 0.3s ease;
+}
+
+.star-chart[data-visible] .star-chart__line {
+  stroke-dashoffset: 0;
+}
+
+.star-chart__cluster:hover .star-chart__line {
+  stroke: rgba(243, 240, 235, 0.75);
+}
+
+.star-chart__halo {
+  fill: rgba(243, 240, 235, 0.08);
+}
+
+.star-chart__star {
+  fill: #f3f0eb;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+}
+
+.star-chart__cluster {
+  position: absolute;
+}
+
+.star-chart__cluster ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.star-chart__name {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: rgba(243, 240, 235, 0.55);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: color 0.3s ease;
+}
+
+/* ふたご座（自分の星座）の線だけ、淡いピンクを灯す */
+[data-mine] .star-chart__line {
+  stroke: rgba(233, 210, 203, 0.55);
+}
+
+.star-chart__extra {
+  fill: rgba(243, 240, 235, 0.45);
+}
+
+.star-chart__cluster:hover .star-chart__name {
+  color: #e9d2cb;
+}
+
+.star-chart__label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(243, 240, 235, 0.86);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  transform: translate(0.85rem, -50%);
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.star-chart__label[data-side="left"] {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% - 0.85rem), -50%);
+}
+
+.star-chart__label svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: rgba(243, 240, 235, 0.5);
+}
+
+.star-chart__cluster:hover .star-chart__label {
+  color: #f3f0eb;
+  text-shadow: 0 0 14px rgba(243, 240, 235, 0.45);
+}
+
+/* lg 未満のリスト版 */
+.star-chart-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.star-chart-row .star-chart__name {
+  position: static;
+  transform: none;
+}
+
+.star-chart-row__sky {
+  width: 100%;
+  border-radius: 0.6rem;
+  background: radial-gradient(circle at 50% 50%, rgba(243, 240, 235, 0.05), transparent 70%);
+}
+
+.star-chart-row__line {
+  fill: none;
+  stroke: rgba(243, 240, 235, 0.35);
+  stroke-width: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-chart__star {
+    animation: none;
+  }
+
+  .star-chart__line {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+/* Skills 下の資格: バッジが傾いた楕円軌道を公転する。構造は CertOrbit.tsx */
+@property --orbit-tilt {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 72deg;
+}
+
+.cert-orbit {
+  --orbit-size: min(34rem, 88vw);
+  --sat-size: clamp(2.6rem, 7vw, 3.5rem);
+  --orbit-period: 70s;
+  position: relative;
+  display: grid;
+  height: calc(var(--orbit-size) * 0.52);
+  margin-top: 3rem;
+  place-items: center;
+  transition: --orbit-tilt 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-orbit:hover,
+.cert-orbit:focus-visible {
+  --orbit-tilt: 66deg;
+  opacity: 1;
+}
+
+.cert-orbit__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  perspective: 2000px;
+  pointer-events: none;
+}
+
+/* 軌道はステージより背が高いので、grid ではなく絶対配置で中心に置く */
+.cert-orbit__tilt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: var(--orbit-size);
+  aspect-ratio: 1;
+  transform: rotateX(var(--orbit-tilt));
+  transform-style: preserve-3d;
+}
+
+.cert-orbit__ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(243, 240, 235, 0.16);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: orbit-spin var(--orbit-period) linear infinite;
+}
+
+/* 内側にもう一本、細い軌道 */
+.cert-orbit__ring::before {
+  position: absolute;
+  inset: 14%;
+  content: "";
+  border: 1px solid rgba(243, 240, 235, 0.05);
+  border-radius: 50%;
+}
+
+.cert-orbit__sat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sat-size);
+  height: var(--sat-size);
+  margin: calc(var(--sat-size) / -2);
+  transform: rotateZ(var(--angle)) translateX(calc(var(--orbit-size) / 2))
+    rotateZ(calc(var(--angle) * -1));
+  transform-style: preserve-3d;
+}
+
+/* 軌道の回転と傾きを打ち消して、バッジを常に正面へ向ける */
+.cert-orbit__face {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  background: #0a0a0a;
+  box-shadow:
+    0 0 0 1px rgba(243, 240, 235, 0.12),
+    0 0 24px rgba(243, 240, 235, 0.08);
+  animation: orbit-face var(--orbit-period) linear infinite;
+}
+
+/* 普段はモノクロでページになじませ、ホバーで色が灯る */
+.cert-orbit__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.8) contrast(1.05);
+  transition: filter 0.5s ease;
+}
+
+.cert-orbit:hover .cert-orbit__face img,
+.cert-orbit:focus-visible .cert-orbit__face img {
+  filter: none;
+}
+
+.cert-orbit__initials {
+  color: rgba(243, 240, 235, 0.8);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-face {
+  from {
+    transform: rotateZ(0deg) rotateX(calc(var(--orbit-tilt) * -1));
+  }
+  to {
+    transform: rotateZ(-360deg) rotateX(calc(var(--orbit-tilt) * -1));
+  }
+}
+
+.cert-orbit__core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.cert-orbit__code {
+  color: rgba(243, 240, 235, 0.4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cert-orbit__title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: #f3f0eb;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  text-shadow: 0 0 28px rgba(10, 10, 10, 0.9);
+  transition: color 0.3s ease;
+}
+
+.cert-orbit__arrow {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-orbit:hover .cert-orbit__title,
+.cert-orbit:focus-visible .cert-orbit__title {
+  color: #e9d2cb;
+}
+
+.cert-orbit:hover .cert-orbit__arrow,
+.cert-orbit:focus-visible .cert-orbit__arrow {
+  transform: translateX(0.35rem);
+}
+
+.cert-orbit:focus-visible .cert-orbit__title {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-orbit,
+  .cert-orbit__arrow {
+    transition: none;
+  }
+
+  .cert-orbit__ring,
+  .cert-orbit__face {
+    animation: none;
+  }
+
+  .cert-orbit__face {
+    transform: rotateX(calc(var(--orbit-tilt) * -1));
+  }
+}

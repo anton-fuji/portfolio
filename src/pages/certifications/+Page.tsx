@@ -45,7 +45,7 @@ function Page() {
     <>
       <BackgroundGlobe />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 font-geist sm:px-8 lg:px-10 lg:py-24">
-        <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.045em] text-face">
+        <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.01em] text-face">
           {t.certifications.title}
         </h1>
 
@@ -59,7 +59,7 @@ function Page() {
               <section key={category} aria-labelledby={`certs-${category}`}>
                 <h2
                   id={`certs-${category}`}
-                  className="text-2xl font-semibold tracking-[-0.03em] text-face"
+                  className="font-display text-2xl tracking-[-0.01em] text-face"
                 >
                   {category}
                 </h2>

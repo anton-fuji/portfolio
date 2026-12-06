@@ -147,7 +147,7 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
 
   return (
     <section className="w-full min-w-0">
-      <h2 className="mb-8 font-mono text-3xl font-semibold tracking-tight text-face sm:text-5xl">
+      <h2 className="mb-8 font-display text-3xl tracking-[-0.01em] text-face sm:text-5xl">
         {t.projects.contributionTitle}
       </h2>
 

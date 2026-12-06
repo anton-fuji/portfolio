@@ -25,7 +25,11 @@ export type TechName =
   | "Tailwind CSS"
   | "Vite";
 
+export type ConstellationId = "gemini" | "carina" | "aquarius" | "lyra" | "pictor";
+
 export interface SkillLayer {
   name: string;
   skills: TechName[];
+  // Skills の星図で使う実在の星座（src/mydata/constellations.ts）
+  constellation?: ConstellationId;
 }
