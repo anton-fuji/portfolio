@@ -1127,3 +1127,62 @@ a:hover {
     transform: rotateX(calc(var(--orbit-tilt) * -1));
   }
 }
+
+/* 記事・資格の一覧: ホバーした行のタイトルが左へぽこっと飛び出す */
+.pop-row {
+  transition: opacity 0.2s ease;
+}
+
+.pop-row__title {
+  flex: 1;
+  min-width: 0;
+  color: rgba(243, 240, 235, 0.8);
+  transition:
+    color 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pop-row__arrow {
+  flex-shrink: 0;
+  color: rgba(243, 240, 235, 0.7);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  opacity: 0;
+  transform: translate(-0.25rem, 0.25rem);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pop-list:has(.pop-row:hover) .pop-row:not(:hover) {
+    opacity: 0.6;
+  }
+
+  /* 少し行き過ぎて戻るばねのような動き */
+  .pop-row:hover .pop-row__title {
+    transform: translateX(-0.75rem);
+  }
+}
+
+.pop-row:hover .pop-row__title,
+.pop-row:focus-within .pop-row__title {
+  color: #f3f0eb;
+}
+
+.pop-row:hover .pop-row__arrow,
+.pop-row:focus-within .pop-row__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-row,
+  .pop-row__title,
+  .pop-row__arrow {
+    transition: none;
+  }
+
+  .pop-row:hover .pop-row__title {
+    transform: none;
+  }
+}
