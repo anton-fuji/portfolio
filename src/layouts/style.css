@@ -929,3 +929,195 @@ a:hover {
     transition: none;
   }
 }
+
+/* Skills 下の資格: バッジが傾いた楕円軌道を公転する。構造は CertOrbit.tsx */
+@property --orbit-tilt {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 72deg;
+}
+
+.cert-orbit {
+  --orbit-size: min(34rem, 88vw);
+  --sat-size: clamp(2.6rem, 7vw, 3.5rem);
+  --orbit-period: 70s;
+  position: relative;
+  display: grid;
+  height: calc(var(--orbit-size) * 0.52);
+  margin-top: 3rem;
+  place-items: center;
+  transition: --orbit-tilt 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-orbit:hover,
+.cert-orbit:focus-visible {
+  --orbit-tilt: 66deg;
+  opacity: 1;
+}
+
+.cert-orbit__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  perspective: 2000px;
+  pointer-events: none;
+}
+
+/* 軌道はステージより背が高いので、grid ではなく絶対配置で中心に置く */
+.cert-orbit__tilt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: var(--orbit-size);
+  aspect-ratio: 1;
+  transform: rotateX(var(--orbit-tilt));
+  transform-style: preserve-3d;
+}
+
+.cert-orbit__ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(243, 240, 235, 0.16);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: orbit-spin var(--orbit-period) linear infinite;
+}
+
+/* 内側にもう一本、細い軌道 */
+.cert-orbit__ring::before {
+  position: absolute;
+  inset: 14%;
+  content: "";
+  border: 1px solid rgba(243, 240, 235, 0.05);
+  border-radius: 50%;
+}
+
+.cert-orbit__sat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sat-size);
+  height: var(--sat-size);
+  margin: calc(var(--sat-size) / -2);
+  transform: rotateZ(var(--angle)) translateX(calc(var(--orbit-size) / 2))
+    rotateZ(calc(var(--angle) * -1));
+  transform-style: preserve-3d;
+}
+
+/* 軌道の回転と傾きを打ち消して、バッジを常に正面へ向ける */
+.cert-orbit__face {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  background: #0a0a0a;
+  box-shadow:
+    0 0 0 1px rgba(243, 240, 235, 0.12),
+    0 0 24px rgba(243, 240, 235, 0.08);
+  animation: orbit-face var(--orbit-period) linear infinite;
+}
+
+/* 普段はモノクロでページになじませ、ホバーで色が灯る */
+.cert-orbit__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.8) contrast(1.05);
+  transition: filter 0.5s ease;
+}
+
+.cert-orbit:hover .cert-orbit__face img,
+.cert-orbit:focus-visible .cert-orbit__face img {
+  filter: none;
+}
+
+.cert-orbit__initials {
+  color: rgba(243, 240, 235, 0.8);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-face {
+  from {
+    transform: rotateZ(0deg) rotateX(calc(var(--orbit-tilt) * -1));
+  }
+  to {
+    transform: rotateZ(-360deg) rotateX(calc(var(--orbit-tilt) * -1));
+  }
+}
+
+.cert-orbit__core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.cert-orbit__code {
+  color: rgba(243, 240, 235, 0.4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cert-orbit__title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: #f3f0eb;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  text-shadow: 0 0 28px rgba(10, 10, 10, 0.9);
+  transition: color 0.3s ease;
+}
+
+.cert-orbit__arrow {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-orbit:hover .cert-orbit__title,
+.cert-orbit:focus-visible .cert-orbit__title {
+  color: #e9d2cb;
+}
+
+.cert-orbit:hover .cert-orbit__arrow,
+.cert-orbit:focus-visible .cert-orbit__arrow {
+  transform: translateX(0.35rem);
+}
+
+.cert-orbit:focus-visible .cert-orbit__title {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-orbit,
+  .cert-orbit__arrow {
+    transition: none;
+  }
+
+  .cert-orbit__ring,
+  .cert-orbit__face {
+    animation: none;
+  }
+
+  .cert-orbit__face {
+    transform: rotateX(calc(var(--orbit-tilt) * -1));
+  }
+}
