@@ -3,6 +3,7 @@ import type { FC } from "react";
 import { useTranslation } from "../../i18n";
 import { PERSONAL_INFO } from "../../mydata/data";
 import Avatar from "./Avatar";
+import Intro from "./Intro";
 import Socials from "./Socials";
 
 const Profile: FC = () => {
@@ -14,10 +15,7 @@ const Profile: FC = () => {
       <Avatar />
 
       <div className="flex min-w-0 flex-col items-start gap-6">
-        <div aria-hidden="true" className="flex items-center gap-3 font-mono text-sm text-face/75">
-          <span className="text-blush">~ $</span> whoami
-          <span className="h-4 w-2 bg-blush" />
-        </div>
+        <Intro />
         <h1 className="font-display text-[clamp(2.5rem,14vw,6rem)] leading-[1.02] tracking-[-0.02em] text-face lg:text-[min(8vw,5.75rem)]">
           {firstName}
           <br />

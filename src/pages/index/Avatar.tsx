@@ -68,7 +68,7 @@ const Avatar: FC = () => {
         viewBox="-800 -800 1600 1600"
         role="img"
         aria-label={PERSONAL_INFO.name}
-        className="w-full"
+        className="intro-portrait w-full"
       >
         <defs>
           <clipPath id={id + "-disk"}>
@@ -98,43 +98,60 @@ const Avatar: FC = () => {
           </pattern>
           <path id={id + "-star"} d="M0 -48 Q4 -4 38 0 Q4 4 0 48 Q-4 4 -38 0 Q-4 -4 0 -48" />
         </defs>
+        <g className="intro-particles fill-blush font-mono text-[48px]">
+          {Array.from("0*+1#@01$=:%+001#*/+10@*").map((char, index) => (
+            <g key={index} transform={`rotate(${index * 137.5})`}>
+              <text style={{ animationDelay: `${930 + (index % 6) * 41}ms` }}>{char}</text>
+            </g>
+          ))}
+        </g>
         <g fill="none" className="stroke-blush" strokeWidth="2">
           <circle r="606" strokeDasharray="2 16" strokeWidth="13" opacity=".55" />
           <circle r="565" className="fill-ink" opacity=".8" />
           <ellipse rx="810" ry="405" transform="rotate(-26)" opacity=".6" />
         </g>
-        <g clipPath={`url(#${id}-disk)`}>
-          <g ref={faceRef} transform="translate(-470 -620)">
-            <g fill={format === "ascii" ? `url(#${id}-chars)` : "var(--color-face)"}>
-              <path d="M150 985 C110 1060 70 1120 0 1160 L0 1254 L440 1254 C440 1180 470 1120 520 1090 Z" />
-              <path
-                className="fill-shade"
-                d="M140 980 C190 1080 260 1160 330 1180 C400 1190 460 1150 520 1090 L470 1080 Z"
-              />
-              <path d="M85 515 C40 505 5 525 0 545 L0 690 C20 730 45 760 65 775 Z" />
-              <path d="M820 750 C860 740 895 760 890 810 C880 880 820 950 700 970 Z" />
-              <path d="M480 160 C700 160 840 300 865 520 C885 680 845 800 790 880 C700 1000 560 1090 410 1105 C280 1112 175 1045 120 960 C70 880 55 760 65 640 C75 400 230 160 480 160 Z" />
+        <g>
+          <g clipPath={`url(#${id}-disk)`}>
+            <g ref={faceRef} transform="translate(-470 -620)">
+              <g
+                className="intro-skin"
+                fill={format === "ascii" ? `url(#${id}-chars)` : "var(--color-face)"}
+              >
+                <g id={id + "-skin"}>
+                  <path d="M150 985 C110 1060 70 1120 0 1160 L0 1254 L440 1254 C440 1180 470 1120 520 1090 Z" />
+                  <path
+                    className="fill-shade"
+                    d="M140 980 C190 1080 260 1160 330 1180 C400 1190 460 1150 520 1090 L470 1080 Z"
+                  />
+                  <path d="M85 515 C40 505 5 525 0 545 L0 690 C20 730 45 760 65 775 Z" />
+                  <path d="M820 750 C860 740 895 760 890 810 C880 880 820 950 700 970 Z" />
+                  <path d="M480 160 C700 160 840 300 865 520 C885 680 845 800 790 880 C700 1000 560 1090 410 1105 C280 1112 175 1045 120 960 C70 880 55 760 65 640 C75 400 230 160 480 160 Z" />
+                </g>
+              </g>
+              <g className="intro-glyphs" fill={`url(#${id}-chars)`}>
+                <use href={"#" + id + "-skin"} />
+              </g>
+              <g className="fill-none stroke-shade" strokeWidth="22" strokeLinecap="round">
+                <path d="M38 565 C60 590 62 640 55 705" />
+                <path d="M845 812 C800 820 790 870 745 915" />
+              </g>
+              <g className="fill-blush">
+                <ellipse cx="158" cy="762" rx="50" ry="38" />
+                <ellipse cx="636" cy="900" rx="50" ry="37" />
+              </g>
+              {EYES.map((eye, index) => (
+                <line
+                  key={eye.x1}
+                  ref={(element) => {
+                    eyeRefs.current[index] = element;
+                  }}
+                  {...eye}
+                  className="stroke-ink transition-transform duration-300 ease-out"
+                  strokeWidth="70"
+                  strokeLinecap="round"
+                />
+              ))}
             </g>
-            <g className="fill-none stroke-shade" strokeWidth="22" strokeLinecap="round">
-              <path d="M38 565 C60 590 62 640 55 705" />
-              <path d="M845 812 C800 820 790 870 745 915" />
-            </g>
-            <g className="fill-blush">
-              <ellipse cx="158" cy="762" rx="50" ry="38" />
-              <ellipse cx="636" cy="900" rx="50" ry="37" />
-            </g>
-            {EYES.map((eye, index) => (
-              <line
-                key={eye.x1}
-                ref={(element) => {
-                  eyeRefs.current[index] = element;
-                }}
-                {...eye}
-                className="stroke-ink transition-transform duration-300 ease-out"
-                strokeWidth="70"
-                strokeLinecap="round"
-              />
-            ))}
           </g>
         </g>
         <g transform="rotate(-26)">

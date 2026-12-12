@@ -14,6 +14,7 @@
     "close": "メニューを閉じる"
   },
   "home": {
+    "skip": "スキップ",
     "title": "My Portfolio",
     "stackTitle": "Skills",
     "qrTitle": "サイトを開く",
