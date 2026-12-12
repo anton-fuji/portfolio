@@ -1,6 +1,3 @@
-import { useState } from "react";
-
-import ArchiveHeading from "../../components/ArchiveHeading";
 import BackgroundGlobe from "../../components/BackgroundGlobe";
 import { useTranslation } from "../../i18n";
 import { CERTIFICATIONS } from "../../mydata/certifications";
@@ -42,46 +39,28 @@ const focusRing =
 
 function Page() {
   const { language, t, text } = useTranslation();
-  const [byYear, setByYear] = useState(true);
-  const groupKey = (cert: (typeof CERTIFICATIONS)[number]) =>
-    byYear ? cert.date.slice(0, 4) : cert.category;
-  const categories = Array.from(new Set(CERTIFICATIONS.map(groupKey)));
-  if (byYear) categories.sort().reverse();
+  const categories = Array.from(new Set(CERTIFICATIONS.map((cert) => cert.category)));
 
   return (
     <>
       <BackgroundGlobe />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 font-geist sm:px-8 lg:px-10 lg:py-24">
-        <ArchiveHeading page="certifications" title={t.certifications.title} />
-        <div className="project-filter font-mono">
-          {[true, false].map((year) => (
-            <button
-              key={String(year)}
-              type="button"
-              className="project-filter__button"
-              aria-pressed={year === byYear}
-              onClick={() => setByYear(year)}
-            >
-              {year ? t.archive.year : t.archive.issuer}
-            </button>
-          ))}
-        </div>
+        <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.01em] text-face">
+          {t.certifications.title}
+        </h1>
 
-        <div className="mt-10 flex flex-col gap-16 lg:mt-14 lg:gap-20">
+        <div className="mt-14 flex flex-col gap-16 lg:mt-20 lg:gap-20">
           {categories.map((category) => {
-            const certs = CERTIFICATIONS.filter((cert) => groupKey(cert) === category).sort(
-              (a, b) => b.date.localeCompare(a.date),
+            const certs = CERTIFICATIONS.filter((cert) => cert.category === category).sort((a, b) =>
+              b.date.localeCompare(a.date),
             );
 
             return (
-              <section key={category} aria-labelledby={`certs-${category.split(" ").join("-")}`}>
+              <section key={category} aria-labelledby={`certs-${category}`}>
                 <h2
-                  id={`certs-${category.split(" ").join("-")}`}
-                  className="flex items-center gap-3 font-display text-2xl tracking-[-0.01em] text-face"
+                  id={`certs-${category}`}
+                  className="font-display text-2xl tracking-[-0.01em] text-face"
                 >
-                  <span aria-hidden="true" className="text-blush">
-                    ✦
-                  </span>
                   {category}
                 </h2>
 
@@ -102,18 +81,11 @@ function Page() {
                               className="h-12 w-12 shrink-0 object-contain"
                             />
                           ) : null}
-                          <span className="min-w-0 text-base leading-snug sm:text-lg">
-                            {name}
-                            {byYear && (
-                              <span className="mt-1 block font-mono text-xs text-face/60">
-                                {cert.category}
-                              </span>
-                            )}
-                          </span>
+                          <span className="min-w-0 text-base leading-snug sm:text-lg">{name}</span>
                         </span>
                         <time
                           dateTime={cert.date}
-                          className="shrink-0 font-mono text-xs tabular-nums text-face/60"
+                          className="shrink-0 text-sm tabular-nums text-face/60"
                         >
                           {formatCertificationDate(cert.date, language)}
                         </time>
