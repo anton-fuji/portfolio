@@ -1,4 +1,6 @@
-import { useEffect, useRef, type FC } from "react";
+import { useEffect, useRef, useId, useState, type FC } from "react";
+
+import { PERSONAL_INFO } from "../../mydata/data";
 
 // アイコン（anton-fuji.png）を SVG で描き直したもの。目だけを別パーツにしてカーソルを追わせる。
 const EYES = [
@@ -8,14 +10,16 @@ const EYES = [
 
 const MAX_EYE_SHIFT = 28;
 
-const Avatar: FC<{ className?: string }> = ({ className }) => {
-  const svgRef = useRef<SVGSVGElement>(null);
+const Avatar: FC = () => {
+  const [format, setFormat] = useState("svg");
+  const id = useId();
+  const faceRef = useRef<SVGGElement>(null);
   const eyeRefs = useRef<(SVGLineElement | null)[]>([]);
 
   useEffect(() => {
-    const svg = svgRef.current;
+    const face = faceRef.current;
     if (
-      !svg ||
+      !face ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !window.matchMedia("(pointer: fine)").matches
     ) {
@@ -28,13 +32,15 @@ const Avatar: FC<{ className?: string }> = ({ className }) => {
 
     const update = () => {
       frame = 0;
-      const rect = svg.getBoundingClientRect();
-      const scale = rect.width / 1254;
+      const matrix = face.getScreenCTM();
+      if (!matrix) return;
       EYES.forEach((eye, index) => {
         const element = eyeRefs.current[index];
         if (!element) return;
-        const centerX = rect.left + ((eye.x1 + eye.x2) / 2) * scale;
-        const centerY = rect.top + ((eye.y1 + eye.y2) / 2) * scale;
+        const { x: centerX, y: centerY } = new DOMPoint(
+          (eye.x1 + eye.x2) / 2,
+          (eye.y1 + eye.y2) / 2,
+        ).matrixTransform(matrix);
         const dx = pointerX - centerX;
         const dy = pointerY - centerY;
         const distance = Math.hypot(dx, dy) || 1;
@@ -57,45 +63,118 @@ const Avatar: FC<{ className?: string }> = ({ className }) => {
   }, []);
 
   return (
-    <svg
-      ref={svgRef}
-      viewBox="0 0 1254 1254"
-      role="img"
-      aria-label="Kazuki Fujimoto のアイコン"
-      className={className}
-    >
-      <rect width="1254" height="1254" className="fill-ink" />
-      <g className="fill-face">
-        <path d="M150 985 C110 1060 70 1120 0 1160 L0 1254 L440 1254 C440 1180 470 1120 520 1090 Z" />
-        <path
-          className="fill-shade"
-          d="M140 980 C190 1080 260 1160 330 1180 C400 1190 460 1150 520 1090 L470 1080 Z"
-        />
-        <path d="M85 515 C40 505 5 525 0 545 L0 690 C20 730 45 760 65 775 Z" />
-        <path d="M820 750 C860 740 895 760 890 810 C880 880 820 950 700 970 Z" />
-        <path d="M480 160 C700 160 840 300 865 520 C885 680 845 800 790 880 C700 1000 560 1090 410 1105 C280 1112 175 1045 120 960 C70 880 55 760 65 640 C75 400 230 160 480 160 Z" />
-      </g>
-      <g className="fill-none stroke-shade" strokeWidth="22" strokeLinecap="round">
-        <path d="M38 565 C60 590 62 640 55 705" />
-        <path d="M845 812 C800 820 790 870 745 915" />
-      </g>
-      <g className="fill-blush">
-        <ellipse cx="158" cy="762" rx="50" ry="38" />
-        <ellipse cx="636" cy="900" rx="50" ry="37" />
-      </g>
-      {EYES.map((eye, index) => (
-        <line
-          key={eye.x1}
-          ref={(element) => {
-            eyeRefs.current[index] = element;
-          }}
-          {...eye}
-          className="stroke-ink transition-transform duration-300 ease-out"
-          strokeWidth="70"
-          strokeLinecap="round"
-        />
-      ))}
-    </svg>
+    <div className="mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none">
+      <svg
+        viewBox="-800 -800 1600 1600"
+        role="img"
+        aria-label={PERSONAL_INFO.name}
+        className="w-full"
+      >
+        <defs>
+          <clipPath id={id + "-disk"}>
+            <circle r="565" />
+          </clipPath>
+          <pattern
+            id={id + "-chars"}
+            width="180"
+            height="120"
+            patternTransform="scale(1.55)"
+            patternUnits="userSpaceOnUse"
+          >
+            <text className="fill-face font-mono text-[33px] font-bold">
+              <tspan x="0" y="27">
+                #01@%+=$#
+              </tspan>
+              <tspan x="0" y="57">
+                +@#/01#@%
+              </tspan>
+              <tspan x="0" y="87">
+                01=%#@*01
+              </tspan>
+              <tspan x="0" y="117">
+                @*+#$1%#=
+              </tspan>
+            </text>
+          </pattern>
+          <path id={id + "-star"} d="M0 -48 Q4 -4 38 0 Q4 4 0 48 Q-4 4 -38 0 Q-4 -4 0 -48" />
+        </defs>
+        <g fill="none" className="stroke-blush" strokeWidth="2">
+          <circle r="606" strokeDasharray="2 16" strokeWidth="13" opacity=".55" />
+          <circle r="565" className="fill-ink" opacity=".8" />
+          <ellipse rx="810" ry="405" transform="rotate(-26)" opacity=".6" />
+        </g>
+        <g clipPath={`url(#${id}-disk)`}>
+          <g ref={faceRef} transform="translate(-470 -620)">
+            <g fill={format === "ascii" ? `url(#${id}-chars)` : "var(--color-face)"}>
+              <path d="M150 985 C110 1060 70 1120 0 1160 L0 1254 L440 1254 C440 1180 470 1120 520 1090 Z" />
+              <path
+                className="fill-shade"
+                d="M140 980 C190 1080 260 1160 330 1180 C400 1190 460 1150 520 1090 L470 1080 Z"
+              />
+              <path d="M85 515 C40 505 5 525 0 545 L0 690 C20 730 45 760 65 775 Z" />
+              <path d="M820 750 C860 740 895 760 890 810 C880 880 820 950 700 970 Z" />
+              <path d="M480 160 C700 160 840 300 865 520 C885 680 845 800 790 880 C700 1000 560 1090 410 1105 C280 1112 175 1045 120 960 C70 880 55 760 65 640 C75 400 230 160 480 160 Z" />
+            </g>
+            <g className="fill-none stroke-shade" strokeWidth="22" strokeLinecap="round">
+              <path d="M38 565 C60 590 62 640 55 705" />
+              <path d="M845 812 C800 820 790 870 745 915" />
+            </g>
+            <g className="fill-blush">
+              <ellipse cx="158" cy="762" rx="50" ry="38" />
+              <ellipse cx="636" cy="900" rx="50" ry="37" />
+            </g>
+            {EYES.map((eye, index) => (
+              <line
+                key={eye.x1}
+                ref={(element) => {
+                  eyeRefs.current[index] = element;
+                }}
+                {...eye}
+                className="stroke-ink transition-transform duration-300 ease-out"
+                strokeWidth="70"
+                strokeLinecap="round"
+              />
+            ))}
+          </g>
+        </g>
+        <g transform="rotate(-26)">
+          <path
+            d="M-810 0 A810 405 0 0 0 810 0"
+            fill="none"
+            className="stroke-ink"
+            strokeWidth="16"
+          />
+          <path
+            d="M-810 0 A810 405 0 0 0 810 0"
+            fill="none"
+            className="stroke-blush"
+            strokeWidth="4"
+          />
+          <circle cx="630" cy="255" r="25" className="fill-blush stroke-ink" strokeWidth="6" />
+        </g>
+        <g className="fill-blush">
+          <use href={"#" + id + "-star"} x="-494" y="-433" />
+          <use href={"#" + id + "-star"} x="540" y="424" />
+          <use href={"#" + id + "-star"} x="356" y="-531" />
+          <circle cx="-585" cy="-280" r="8" />
+          <circle cx="460" cy="510" r="9" />
+          <circle cx="-320" cy="590" r="12" />
+        </g>
+      </svg>
+      <div className="flex justify-center gap-2 font-mono text-xs">
+        {["svg", "ascii"].map((mode) => (
+          <button
+            key={mode}
+            type="button"
+            aria-pressed={format === mode}
+            onClick={() => setFormat(mode)}
+            className="w-22 cursor-pointer py-3 text-face/60 hover:text-face aria-pressed:text-blush focus-visible:outline-blush"
+          >
+            {format === mode ? `[ ${mode} ]` : mode}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 };
 

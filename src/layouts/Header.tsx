@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { SquareTerminal } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 
@@ -19,6 +20,81 @@ const navLinks: readonly NavLink[] = [
   { key: "projects", href: "/projects" },
   { key: "certs", href: "/certifications" },
 ] as const;
+
+function CommandMenu() {
+  const { t } = useTranslation();
+  const dialog = useRef<HTMLDialogElement>(null);
+  function openMenu() {
+    dialog.current?.showModal();
+    dialog.current?.querySelector("a")?.focus();
+  }
+
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k" || event.isComposing)
+        return;
+      if (document.querySelector("dialog[open], .mobile-line-sidebar.is-open")) return;
+      event.preventDefault();
+      openMenu();
+    };
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={t.menu.jump}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K Control+K"
+        onClick={() => openMenu()}
+        className="ml-auto mr-3 flex cursor-pointer items-center gap-2 p-2 font-mono text-xs text-face/70 hover:text-blush focus-visible:outline-blush lg:ml-5 lg:mr-0"
+      >
+        <SquareTerminal size={18} />
+        <kbd className="hidden lg:inline">⌘K</kbd>
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label={t.menu.jump}
+        className="fixed inset-0 m-auto w-[min(90vw,26rem)] rounded-xl border border-face/20 bg-ink p-3 font-mono text-sm text-face backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          const links = Array.from(event.currentTarget.querySelectorAll("a"));
+          const current = links.findIndex((link) => link === event.target);
+          const delta = event.key === "ArrowDown" ? 1 : -1;
+          links[(current + delta + links.length) % links.length]?.focus();
+        }}
+      >
+        <div className="mb-2 flex items-center justify-between border-b border-face/15 px-3 pb-2 text-blush">
+          <span>~ $ {t.menu.jump}</span>
+          <button
+            type="button"
+            aria-label={t.menu.close}
+            className="cursor-pointer p-2"
+            onClick={() => dialog.current?.close()}
+          >
+            esc ×
+          </button>
+        </div>
+        {navLinks.map(({ key, href, external }) => (
+          <a
+            key={key}
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+            onClick={() => dialog.current?.close()}
+            className="flex justify-between rounded-md px-3 py-3 hover:bg-face/10 focus:bg-face focus:text-ink focus:outline-none"
+          >
+            <span>{t.nav[key]}</span>
+            <span className="opacity-65">{external ? "↗" : "cd " + href}</span>
+          </a>
+        ))}
+      </dialog>
+    </>
+  );
+}
 
 function LanguageToggle() {
   const { language, toggleLanguage, t } = useTranslation();
@@ -111,7 +187,7 @@ export default function Header() {
             {PERSONAL_INFO.url}
           </a>
 
-          <div className="desktop-header-nav items-center gap-5">
+          <div className="desktop-header-nav ml-auto items-center gap-5">
             <nav className="flex items-center gap-5 lg:gap-7">
               {navLinks.map(({ key, href, external }) => {
                 const isActive = href === "/" ? urlPathname === "/" : urlPathname.startsWith(href);
@@ -151,6 +227,7 @@ export default function Header() {
             </div>
           </div>
 
+          <CommandMenu />
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             type="button"

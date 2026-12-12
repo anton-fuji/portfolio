@@ -9,6 +9,7 @@
     "certs": "Certs"
   },
   "menu": {
+    "jump": "Go to page",
     "open": "Open menu",
     "close": "Close menu"
   },
