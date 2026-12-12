@@ -9,10 +9,12 @@
     "certs": "Certs"
   },
   "menu": {
+    "jump": "ページを移動",
     "open": "メニューを開く",
     "close": "メニューを閉じる"
   },
   "home": {
+    "skip": "スキップ",
     "title": "My Portfolio",
     "stackTitle": "Skills",
     "qrTitle": "サイトを開く",

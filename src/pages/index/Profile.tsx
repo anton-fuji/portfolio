@@ -3,6 +3,7 @@ import type { FC } from "react";
 import { useTranslation } from "../../i18n";
 import { PERSONAL_INFO } from "../../mydata/data";
 import Avatar from "./Avatar";
+import Intro from "./Intro";
 import Socials from "./Socials";
 
 const Profile: FC = () => {
@@ -10,11 +11,12 @@ const Profile: FC = () => {
   const [firstName, ...lastName] = PERSONAL_INFO.name.split(" ");
 
   return (
-    <section className="grid items-center gap-10 px-4 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16 lg:px-10 lg:pt-16 lg:pb-24">
-      <Avatar className="w-full max-w-[15rem] rounded-[2.5rem] sm:max-w-[19rem] lg:order-2 lg:max-w-none lg:rounded-[3.5rem]" />
+    <section className="grid items-center gap-6 px-5 pt-4 pb-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-8 lg:px-10 lg:pt-16 lg:pb-12">
+      <Avatar />
 
-      <div className="flex flex-col items-start gap-8">
-        <h1 className="font-display text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.9] tracking-[-0.01em] text-face">
+      <div className="flex min-w-0 flex-col items-start gap-6">
+        <Intro />
+        <h1 className="font-display text-[clamp(2.5rem,14vw,6rem)] leading-[1.02] tracking-[-0.02em] text-face lg:text-[min(8vw,5.75rem)]">
           {firstName}
           <br />
           {lastName.join(" ")}

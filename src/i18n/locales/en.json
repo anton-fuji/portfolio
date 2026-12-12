@@ -9,10 +9,12 @@
     "certs": "Certs"
   },
   "menu": {
+    "jump": "Go to page",
     "open": "Open menu",
     "close": "Close menu"
   },
   "home": {
+    "skip": "Skip",
     "title": "My Portfolio",
     "stackTitle": "Skills",
     "qrTitle": "Open this site",

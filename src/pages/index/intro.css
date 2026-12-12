@@ -1,0 +1,142 @@
+.intro-particles,
+.intro-cover,
+.intro-glyphs,
+.intro-login {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Hydration が失敗した場合も本文に戻す。 */
+  .intro-cover {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: var(--color-ink);
+    cursor: pointer;
+    animation: intro-fallback 1ms 3s forwards;
+  }
+
+  .intro-cover[data-phase="pending"] span,
+  body:has(.intro-cover[data-phase="pending"]) header {
+    visibility: hidden;
+    animation: intro-ready 1ms 3s forwards;
+  }
+
+  body:has(.intro-cover[data-phase="playing"]) header {
+    animation: intro-in 400ms 1700ms backwards;
+  }
+
+  .intro-cover[data-phase="playing"] {
+    animation: intro-out 520ms 1660ms forwards;
+  }
+
+  .intro-cover[data-phase="playing"] + .intro-prompt,
+  section:has(.intro-cover[data-phase="playing"]) .intro-portrait {
+    position: relative;
+    pointer-events: none;
+    z-index: 21;
+  }
+
+  .intro-login {
+    display: block;
+    animation: intro-out 220ms 990ms forwards;
+  }
+
+  .intro-connected {
+    animation: intro-in 110ms 290ms backwards;
+  }
+
+  .intro-login ~ span {
+    animation: intro-in 60ms 480ms backwards;
+  }
+
+  .intro-login ~ .intro-command {
+    overflow: hidden;
+    animation: intro-type 360ms steps(6) 560ms both;
+  }
+
+  section:has(.intro-cover[data-phase="playing"]) .intro-portrait {
+    animation: intro-in 160ms 920ms backwards;
+  }
+
+  section:has(.intro-cover[data-phase="playing"]) .intro-portrait > g:not(.intro-particles) {
+    animation: intro-form 470ms 1090ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+  }
+
+  section:has(.intro-cover[data-phase="playing"]) .intro-particles {
+    display: block;
+  }
+
+  .intro-particles text {
+    animation: intro-gather 480ms ease-in both;
+  }
+
+  section:has(.intro-cover[data-phase="playing"]) .intro-glyphs {
+    display: block;
+    animation: intro-out 420ms 1660ms forwards;
+  }
+
+  section:has(.intro-cover[data-phase="playing"]) .intro-skin {
+    animation: intro-in 420ms 1660ms backwards;
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: 6ch;
+  }
+}
+
+@keyframes intro-form {
+  from {
+    opacity: 0;
+
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    opacity: 1;
+
+    clip-path: inset(0);
+  }
+}
+
+@keyframes intro-gather {
+  from {
+    opacity: 0;
+    transform: translateX(740px);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(210px);
+  }
+}
+@keyframes intro-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes intro-ready {
+  to {
+    visibility: visible;
+  }
+}
