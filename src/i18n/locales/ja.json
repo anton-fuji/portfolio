@@ -20,6 +20,13 @@
     "qrAlt": "fuuji.site を開く QR コード",
     "certsTitle": "Certifications"
   },
+  "archive": {
+    "articles": "記事名・媒体で検索",
+    "projects": "名前・技術で検索",
+    "empty": "一致する項目がありません",
+    "year": "取得年別",
+    "issuer": "発行元別"
+  },
   "projects": {
     "categories": "プロジェクトカテゴリ",
     "all": "All",

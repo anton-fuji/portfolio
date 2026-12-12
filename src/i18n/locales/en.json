@@ -20,6 +20,13 @@
     "qrAlt": "QR code linking to fuuji.site",
     "certsTitle": "Certifications"
   },
+  "archive": {
+    "articles": "Title or platform",
+    "projects": "Name or technology",
+    "empty": "No matches found",
+    "year": "By year",
+    "issuer": "By issuer"
+  },
   "projects": {
     "categories": "Project categories",
     "all": "All",

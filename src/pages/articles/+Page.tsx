@@ -1,6 +1,10 @@
+import { useState } from "react";
 import { useData } from "vike-react/useData";
 
+import ArchiveHeading from "../../components/ArchiveHeading";
+import ArchiveSearch, { matchesQuery } from "../../components/ArchiveSearch";
 import BackgroundGlobe from "../../components/BackgroundGlobe";
+import { useTranslation } from "../../i18n";
 import type { Data } from "./+data";
 import { PLATFORM_THEMES } from "./articleTheme";
 
@@ -11,18 +15,34 @@ const focusRing =
 
 function Page() {
   const articles = useData<Data>();
+  const { t } = useTranslation();
+  const [query, setQuery] = useState("");
+  const matches = articles.filter((article) =>
+    matchesQuery(query, article.title, article.platform),
+  );
 
   return (
     <>
       <BackgroundGlobe />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 font-geist sm:px-8 lg:px-10 lg:py-24">
-        <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.01em] text-face">
-          Articles
-        </h1>
+        <ArchiveHeading page="articles" title={t.nav.articles} />
+        <ArchiveSearch
+          label={t.archive.articles}
+          query={query}
+          onChange={setQuery}
+          count={matches.length}
+          total={articles.length}
+        />
+        {!matches.length && (
+          <p role="status" className="mt-8 text-face/70">
+            {t.archive.empty}
+          </p>
+        )}
 
-        <div className="mt-14 flex flex-col gap-16 lg:mt-20 lg:gap-20">
+        <div className="mt-10 flex flex-col gap-16 lg:mt-14 lg:gap-20">
           {PLATFORM_THEMES.map(({ key, Icon }) => {
-            const items = articles.filter((article) => article.platform === key);
+            const items = matches.filter((article) => article.platform === key);
+            if (!items.length) return null;
 
             return (
               <section key={key} aria-labelledby={`articles-${key}`}>
@@ -48,6 +68,14 @@ function Page() {
                         <span className="pop-row__title text-base leading-relaxed sm:text-lg">
                           {article.title}
                         </span>
+                        {article.publishedAt && (
+                          <time
+                            className="hidden shrink-0 font-mono text-xs text-face/60 sm:block"
+                            dateTime={article.publishedAt}
+                          >
+                            {article.publishedAt.slice(0, 10)}
+                          </time>
+                        )}
                         <span className="pop-row__arrow" aria-hidden="true">
                           ↗
                         </span>

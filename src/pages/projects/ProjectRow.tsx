@@ -28,6 +28,11 @@ const ProjectRow: FC<ProjectRowProps> = ({ project }) => {
           </span>
           <span className="text-sm leading-relaxed text-face/55 sm:text-base">
             {text(project.description)}
+            <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-blush/80">
+              {project.tags.map((tag) => (
+                <span key={tag}>#{tag}</span>
+              ))}
+            </span>
           </span>
         </span>
         <span className="pop-row__arrow" aria-hidden="true">
