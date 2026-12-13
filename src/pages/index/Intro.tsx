@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useTranslation } from "../../i18n";
 import { CONSTELLATIONS, type Constellation } from "../../mydata/constellations";
-import { PERSONAL_INFO } from "../../mydata/data";
+import { getSocialUrl, PERSONAL_INFO } from "../../mydata/data";
 import { Portrait } from "./Avatar";
 
 import "./intro.css";
@@ -163,8 +163,14 @@ export default function Intro() {
           )}
         </dialog>
       )}
-      <div aria-hidden="true" className="flex items-center gap-3 font-mono text-sm text-face/75">
-        <span className="text-blush">~ $</span> whoami <span className="h-4 w-2 bg-blush" />
+      <div
+        aria-hidden="true"
+        className="flex items-center gap-2 font-mono text-xs text-face/75 sm:gap-3 sm:text-sm"
+      >
+        <span className="text-[#ffbc91]">
+          {new URL(getSocialUrl("GitHub")).pathname.slice(1)}@{PERSONAL_INFO.url}
+        </span>
+        <span>~ $</span> whoami <span className="h-4 w-2 bg-blush" />
       </div>
     </>
   );

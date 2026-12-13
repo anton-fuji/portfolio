@@ -14,6 +14,10 @@
     "close": "Close menu"
   },
   "home": {
+    "pause": "Pause train",
+    "play": "Resume train",
+    "allProjects": "All projects",
+    "skyline": "Each building is a week. Brighter windows mean more GitHub contributions that day.",
     "enter": "Enter home",
     "title": "My Portfolio",
     "stackTitle": "Skills",

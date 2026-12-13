@@ -62,3 +62,39 @@ export function parseContributionData(payload: unknown): ContributionData {
     years: [...availableYears].filter((year) => year <= currentYear).sort((a, b) => b - a),
   };
 }
+
+export type CalendarDay = Contribution & {
+  dateValue: Date;
+  isInYear: boolean;
+};
+
+export type CalendarWeek = CalendarDay[];
+
+export function createCalendarWeeks(contributions: Contribution[], year: number): CalendarWeek[] {
+  const januaryFirst = new Date(Date.UTC(year, 0, 1));
+  const sundayOffset = januaryFirst.getUTCDay();
+  const firstDay = new Date(januaryFirst);
+  firstDay.setUTCDate(januaryFirst.getUTCDate() - sundayOffset);
+
+  const decemberLast = new Date(Date.UTC(year, 11, 31));
+  const weekCount = Math.floor((decemberLast.getTime() - firstDay.getTime()) / 604_800_000) + 1;
+  const contributionsByDate = new Map(contributions.map((day) => [day.date, day]));
+
+  return Array.from({ length: weekCount }, (_, weekIndex) =>
+    Array.from({ length: 7 }, (_, dayIndex) => {
+      const dateValue = new Date(firstDay);
+      dateValue.setUTCDate(firstDay.getUTCDate() + weekIndex * 7 + dayIndex);
+      const date = dateValue.toISOString().slice(0, 10);
+      const isInYear = dateValue.getUTCFullYear() === year;
+      const contribution = isInYear ? contributionsByDate.get(date) : undefined;
+
+      return {
+        date,
+        dateValue,
+        count: contribution?.count ?? 0,
+        level: contribution?.level ?? 0,
+        isInYear,
+      };
+    }),
+  );
+}

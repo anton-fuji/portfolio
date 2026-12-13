@@ -1,4 +1,4 @@
-import { useEffect, useRef, useId, useState, type FC } from "react";
+import { useEffect, useRef, useId, type FC } from "react";
 
 import portrait from "../../assets/portrait-3d.webp";
 import eyes from "../../assets/portrait-eyes.webp";
@@ -11,7 +11,7 @@ const EYES = [
 ] as const;
 
 const formats = ["3d", "svg", "ascii"] as const;
-type Format = (typeof formats)[number];
+export type Format = (typeof formats)[number];
 
 const MAX_EYE_SHIFT = 28;
 
@@ -206,10 +206,12 @@ export function Portrait({ format = "svg" }: { format?: Format }) {
   );
 }
 
-const Avatar: FC = () => {
-  const [format, setFormat] = useState<Format>("3d");
+const Avatar: FC<{ format: Format; setFormat: (format: Format) => void }> = ({
+  format,
+  setFormat,
+}) => {
   return (
-    <div className="mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none">
+    <div className="mx-auto w-full max-w-[min(17rem,28svh)] sm:max-w-[22rem] lg:order-2 lg:max-w-none">
       <Portrait format={format} />
       <div className="flex justify-center gap-2 font-mono text-xs">
         {formats.map((mode) => (

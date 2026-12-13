@@ -1,0 +1,42 @@
+.osaka {
+  width: 100vw;
+  align-self: center;
+  overflow: hidden;
+}
+.osaka-train {
+  position: absolute;
+  height: 6.6667%;
+  bottom: 19.1667%;
+  left: 36%;
+  animation: last-train 28s -9s linear infinite;
+}
+.osaka input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.89%;
+  height: 100%;
+}
+.osaka input[type="range"] {
+  appearance: none;
+}
+.osaka-highlight {
+  position: absolute;
+  inset-block: 17% 14%;
+  background: linear-gradient(transparent, #ffcf982e);
+  border-bottom: 2px solid #ffcf98;
+}
+.osaka[data-paused="true"] .osaka-train {
+  animation-play-state: paused;
+}
+@keyframes last-train {
+  from {
+    transform: translateX(calc(-36vw - 100%));
+  }
+  to {
+    transform: translateX(64vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .osaka-train {
+    animation: none;
+  }
+}
