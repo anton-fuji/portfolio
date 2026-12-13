@@ -1,97 +1,158 @@
-.intro-particles,
-.intro-cover,
-.intro-glyphs,
-.intro-login {
+.intro-glyphs {
   display: none;
 }
+html:has(.intro-gate[open]) {
+  overflow: hidden;
+}
+.intro-gate {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: transparent;
+  color: var(--color-face);
+  overflow: hidden;
+}
+.intro-gate::backdrop {
+  background: transparent;
+}
+.intro-enter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.intro-sky {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(circle, #f3f0eb45 0.8px, transparent 1px),
+    radial-gradient(circle, #e9d2cb55 0.65px, transparent 1px);
+  background-size:
+    127px 163px,
+    191px 107px;
+  background-position:
+    23px 37px,
+    0 0;
+  color: var(--color-blush);
+}
+.intro-sky svg {
+  position: absolute;
+  width: clamp(90px, 18vw, 280px);
+  opacity: 0.55;
+}
+.intro-sky svg:first-child {
+  top: 12%;
+  left: 7%;
+}
+.intro-sky svg:last-child {
+  bottom: 9%;
+  right: 6%;
+}
+.intro-enter .intro-portrait {
+  position: relative;
+  width: min(72vw, 48dvh, 25rem);
+  flex: none;
+}
+.intro-caption {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  margin-top: clamp(1rem, 3dvh, 2rem);
+  text-align: left;
+}
 
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* Hydration が失敗した場合も本文に戻す。 */
-  .intro-cover {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: var(--color-ink);
-    cursor: pointer;
-    animation: intro-fallback 1ms 3s forwards;
+.intro-command {
+  overflow: hidden;
+  white-space: pre;
+}
+.intro-response {
+  color: var(--color-shade);
+  opacity: 0.75;
+}
+.intro-click {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .intro-click {
+    display: inline;
   }
-
-  .intro-cover[data-phase="pending"] span,
-  body:has(.intro-cover[data-phase="pending"]) header {
+  .intro-tap {
+    display: none;
+  }
+}
+.intro-enter:focus-visible {
+  outline: none;
+}
+.intro-enter:focus-visible .intro-cursor {
+  box-shadow: 0 0 10px #e9d2cb55;
+}
+.intro-gate[data-phase="ready"] .intro-glyphs {
+  display: block;
+}
+.intro-gate[data-phase="ready"] .intro-skin {
+  opacity: 0;
+}
+.intro-gate[data-phase="entering"] .intro-cursor {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-gate[data-phase="ready"] .intro-command {
+    animation: intro-type 0.76s 0.16s backwards;
+  }
+  .intro-gate[data-phase="ready"] .intro-response {
+    animation: intro-fade 0.35s 0.92s backwards reverse;
+  }
+  .intro-gate[data-phase="ready"] .intro-sky line {
+    stroke-dasharray: 160;
+    animation: intro-trace 1.4s ease-out backwards;
+  }
+  .intro-cursor {
+    animation: intro-fade 0.6s 1s steps(1) alternate infinite;
+  }
+  .intro-gate[data-phase="entering"] .intro-glyphs {
+    display: block;
+    animation: intro-scan 0.44s ease-in-out forwards;
+  }
+  .intro-gate[data-phase="entering"] .intro-skin {
+    animation: intro-fill 0.44s ease-in-out forwards;
+  }
+  .intro-gate[data-phase="entering"] .intro-caption {
+    animation: intro-depart 0.38s 0.2s forwards;
+  }
+  .intro-gate[data-phase="entering"] .intro-sky {
+    animation: intro-dissolve 0.79s 0.27s ease-in-out forwards;
+  }
+  .intro-gate[data-phase="entering"] ~ :is(div, h1, p, ul) {
+    animation: intro-rise 0.65s 0.43s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  section:has(.intro-gate[open]) > div:first-child .intro-portrait {
     visibility: hidden;
-    animation: intro-ready 1ms 3s forwards;
-  }
-
-  body:has(.intro-cover[data-phase="playing"]) header {
-    animation: intro-in 400ms 1700ms backwards;
-  }
-
-  .intro-cover[data-phase="playing"] {
-    animation: intro-out 520ms 1660ms forwards;
-  }
-
-  .intro-cover[data-phase="playing"] + .intro-prompt,
-  section:has(.intro-cover[data-phase="playing"]) .intro-portrait {
-    position: relative;
-    pointer-events: none;
-    z-index: 21;
-  }
-
-  .intro-login {
-    display: block;
-    animation: intro-out 220ms 990ms forwards;
-  }
-
-  .intro-connected {
-    animation: intro-in 110ms 290ms backwards;
-  }
-
-  .intro-login ~ span {
-    animation: intro-in 60ms 480ms backwards;
-  }
-
-  .intro-login ~ .intro-command {
-    overflow: hidden;
-    animation: intro-type 360ms steps(6) 560ms both;
-  }
-
-  section:has(.intro-cover[data-phase="playing"]) .intro-portrait {
-    animation: intro-in 160ms 920ms backwards;
-  }
-
-  section:has(.intro-cover[data-phase="playing"]) .intro-portrait > g:not(.intro-particles) {
-    animation: intro-form 470ms 1090ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
-  }
-
-  section:has(.intro-cover[data-phase="playing"]) .intro-particles {
-    display: block;
-  }
-
-  .intro-particles text {
-    animation: intro-gather 480ms ease-in both;
-  }
-
-  section:has(.intro-cover[data-phase="playing"]) .intro-glyphs {
-    display: block;
-    animation: intro-out 420ms 1660ms forwards;
-  }
-
-  section:has(.intro-cover[data-phase="playing"]) .intro-skin {
-    animation: intro-in 420ms 1660ms backwards;
   }
 }
-
-@keyframes intro-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes intro-out {
+@keyframes intro-fade {
   to {
     opacity: 0;
-    visibility: hidden;
+  }
+}
+
+/* 初回判定前のホームの映り込みを防ぎ、JS の読み込み失敗時は自動で解除する。 */
+@media (scripting: enabled) {
+  body:has(.intro-gate:not([open]))::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--color-ink);
+    pointer-events: none;
+    animation: intro-fade 1ms 2s forwards;
   }
 }
 
@@ -99,44 +160,44 @@
   from {
     width: 0;
   }
+}
+@keyframes intro-trace {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+@keyframes intro-fill {
+  from {
+    clip-path: inset(0 0 100%) fill-box;
+  }
   to {
-    width: 6ch;
+    clip-path: inset(0) fill-box;
+  }
+}
+@keyframes intro-scan {
+  from {
+    clip-path: inset(0) fill-box;
+  }
+  to {
+    clip-path: inset(100% 0 0) fill-box;
   }
 }
 
-@keyframes intro-form {
+@keyframes intro-depart {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes intro-dissolve {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+@keyframes intro-rise {
   from {
     opacity: 0;
-
-    clip-path: inset(0 0 100%);
-  }
-  to {
-    opacity: 1;
-
-    clip-path: inset(0);
-  }
-}
-
-@keyframes intro-gather {
-  from {
-    opacity: 0;
-    transform: translateX(740px);
-  }
-  35% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translateX(210px);
-  }
-}
-@keyframes intro-fallback {
-  to {
-    visibility: hidden;
-  }
-}
-@keyframes intro-ready {
-  to {
-    visibility: visible;
+    transform: translateY(18px);
   }
 }

@@ -14,7 +14,7 @@
     "close": "Close menu"
   },
   "home": {
-    "skip": "Skip",
+    "enter": "Enter home",
     "title": "My Portfolio",
     "stackTitle": "Skills",
     "qrTitle": "Open this site",

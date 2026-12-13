@@ -16,7 +16,10 @@ const Profile: FC = () => {
 
       <div className="flex min-w-0 flex-col items-start gap-6">
         <Intro />
-        <h1 className="font-display text-[clamp(2.5rem,14vw,6rem)] leading-[1.02] tracking-[-0.02em] text-face lg:text-[min(8vw,5.75rem)]">
+        <h1
+          tabIndex={-1}
+          className="outline-none font-display text-[clamp(2.5rem,14vw,6rem)] leading-[1.02] tracking-[-0.02em] text-face lg:text-[min(8vw,5.75rem)]"
+        >
           {firstName}
           <br />
           {lastName.join(" ")}
