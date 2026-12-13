@@ -3,4 +3,4 @@ allowBuilds:
   lefthook: true
 
 overrides:
-  "cosmiconfig>js-yaml": "4.3.2"
+  "cosmiconfig>js-yaml": "4.3.3"
