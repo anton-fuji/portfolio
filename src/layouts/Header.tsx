@@ -57,11 +57,13 @@ function CommandMenu() {
         aria-label={t.menu.jump}
         className="fixed inset-0 m-auto w-[min(90vw,26rem)] rounded-xl border border-face/20 bg-ink p-3 font-mono text-sm text-face backdrop:bg-black/70 backdrop:backdrop-blur-sm"
         onKeyDown={(event) => {
-          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          if (event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing)
+            return;
+          if (!["ArrowDown", "ArrowUp", "j", "k"].includes(event.key)) return;
           event.preventDefault();
           const links = Array.from(event.currentTarget.querySelectorAll("a"));
           const current = links.findIndex((link) => link === event.target);
-          const delta = event.key === "ArrowDown" ? 1 : -1;
+          const delta = event.key === "ArrowDown" || event.key === "j" ? 1 : -1;
           links[(current + delta + links.length) % links.length]?.focus();
         }}
       >
@@ -89,6 +91,14 @@ function CommandMenu() {
             <span className="opacity-65">{external ? "↗" : "cd " + href}</span>
           </a>
         ))}
+        <div
+          aria-hidden="true"
+          className="mt-2 flex gap-5 border-t border-face/15 px-3 pt-3 pb-1 text-xs text-face/60"
+        >
+          <span>j ↓</span>
+          <span>k ↑</span>
+          <span className="ml-auto">enter ↵</span>
+        </div>
       </dialog>
     </>
   );
@@ -288,7 +298,15 @@ export default function Header() {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-4 md:px-6 lg:px-12">
-        <a href="/" className="relative z-50 text-xl font-semibold text-face md:text-2xl">
+        <a
+          href="/"
+          className="relative z-50 flex items-center gap-2 text-xl font-semibold text-face md:text-2xl"
+        >
+          <svg aria-hidden="true" className="size-7 -rotate-12" viewBox="0 0 24 24" fill="#e9d2cb">
+            <path d="M7 2h10v2h3v4h2v8h-2v3h-4v2H8v-2H4v-3H2V8h2V4h3z" />
+            <path className="fill-ink" d="M7 10h2v5H7zM15 10h2v5h-2z" />
+            <path fill="#c07b69" d="M4 15h3v2H4zM17 15h3v2h-3z" />
+          </svg>
           {PERSONAL_INFO.url}
         </a>
 

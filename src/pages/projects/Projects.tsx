@@ -20,6 +20,7 @@ export interface Project {
   kind: "CLI Tool" | "Web App" | "Environment" | "Portfolio" | "Team Project";
   status?: "active" | "maintained" | "paused" | "archived" | "prototype";
   tags: string[];
+  demo?: "ghatop" | "dibo";
 }
 
 export const projectGroups: ProjectGroup[] = [
@@ -28,6 +29,18 @@ export const projectGroups: ProjectGroup[] = [
     slug: "go",
     icon: <FaGolang size={30} />,
     projects: [
+      {
+        name: "ghatop",
+        demo: "ghatop",
+        description: {
+          ja: "GitHub Actions の失敗ログと PR の差分をターミナルで追える TUI",
+          en: "Inspect failed GitHub Actions jobs and review pull request diffs in your terminal.",
+        },
+        githuburl: "https://github.com/anton-fuji/ghatop",
+        kind: "CLI Tool",
+        status: "active",
+        tags: ["Go", "GitHub Actions", "TUI"],
+      },
       {
         name: "Tech Feed",
         description: {
@@ -63,6 +76,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "dibo",
+        demo: "dibo",
         description: {
           ja: ".dockerignoreファイルのテンプレートを生成するCLIツール",
           en: "A CLI that generates .dockerignore templates.",

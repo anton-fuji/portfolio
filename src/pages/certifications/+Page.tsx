@@ -43,7 +43,7 @@ function Page() {
 
   return (
     <>
-      <BackgroundGlobe />
+      <BackgroundGlobe subdued />
       <div className="mx-auto w-full max-w-6xl px-4 py-16 font-geist sm:px-8 lg:px-10 lg:py-24">
         <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.01em] text-face">
           {t.certifications.title}

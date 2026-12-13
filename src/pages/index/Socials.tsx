@@ -49,7 +49,7 @@ const Socials: FC = () => {
 
   return (
     <>
-      <ul className="-ml-2 flex flex-wrap items-center gap-3">
+      <ul className="-ml-2 flex flex-wrap items-center gap-1 sm:gap-3">
         {SOCIAL_LINKS.map((social) => {
           const Icon = socialIcons[social.name];
           return (

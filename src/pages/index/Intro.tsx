@@ -163,9 +163,6 @@ export default function Intro() {
           )}
         </dialog>
       )}
-      <div aria-hidden="true" className="flex items-center gap-3 font-mono text-sm text-face/75">
-        <span className="text-blush">~ $</span> whoami <span className="h-4 w-2 bg-blush" />
-      </div>
     </>
   );
 }

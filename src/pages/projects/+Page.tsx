@@ -24,7 +24,7 @@ function Page() {
 
   return (
     <>
-      <BackgroundGlobe />
+      <BackgroundGlobe subdued />
       <div className="px-6 py-24 sm:px-8">
         <div className="mx-auto max-w-6xl space-y-14">
           <GitHubContributions initialData={initialContributions} />
