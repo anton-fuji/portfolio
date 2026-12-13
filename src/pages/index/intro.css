@@ -133,8 +133,14 @@ html:has(.intro-gate[open]) {
   .intro-gate[data-phase="entering"] ~ :is(div, h1, p, ul) {
     animation: intro-rise 0.65s 0.43s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
-  section:has(.intro-gate[open]) > div:first-child .intro-portrait {
-    visibility: hidden;
+  section:has(.intro-gate[data-phase="ready"]) > div:first-child .intro-portrait {
+    opacity: 0;
+  }
+  section:has(.intro-gate[data-phase="entering"]) > div:first-child .intro-portrait {
+    animation: intro-fade 0.32s 0.78s backwards reverse;
+  }
+  .intro-gate[data-phase="entering"] .intro-portrait {
+    animation: intro-fade 0.32s 0.78s forwards;
   }
 }
 @keyframes intro-fade {

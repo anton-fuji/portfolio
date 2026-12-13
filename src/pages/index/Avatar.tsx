@@ -1,5 +1,7 @@
 import { useEffect, useRef, useId, useState, type FC } from "react";
 
+import portrait from "../../assets/portrait-3d.webp";
+import eyes from "../../assets/portrait-eyes.webp";
 import { PERSONAL_INFO } from "../../mydata/data";
 
 // アイコン（anton-fuji.png）を SVG で描き直したもの。目だけを別パーツにしてカーソルを追わせる。
@@ -8,11 +10,15 @@ const EYES = [
   { x1: 628, y1: 688, x2: 592, y2: 805 },
 ] as const;
 
+const formats = ["3d", "svg", "ascii"] as const;
+type Format = (typeof formats)[number];
+
 const MAX_EYE_SHIFT = 28;
 
-export function Portrait({ format = "svg" }: { format?: string }) {
+export function Portrait({ format = "svg" }: { format?: Format }) {
   const id = useId();
   const faceRef = useRef<SVGGElement>(null);
+  const renderedEyes = useRef<SVGImageElement>(null);
   const eyeRefs = useRef<(SVGLineElement | null)[]>([]);
 
   useEffect(() => {
@@ -33,18 +39,21 @@ export function Portrait({ format = "svg" }: { format?: string }) {
       frame = 0;
       const matrix = face.getScreenCTM();
       if (!matrix) return;
-      EYES.forEach((eye, index) => {
-        const element = eyeRefs.current[index];
-        if (!element) return;
-        const { x: centerX, y: centerY } = new DOMPoint(
-          (eye.x1 + eye.x2) / 2,
-          (eye.y1 + eye.y2) / 2,
-        ).matrixTransform(matrix);
+      const track = (element: SVGGraphicsElement, x: number, y: number) => {
+        const { x: centerX, y: centerY } = new DOMPoint(x, y).matrixTransform(matrix);
         const dx = pointerX - centerX;
         const dy = pointerY - centerY;
         const distance = Math.hypot(dx, dy) || 1;
         const reach = Math.min(1, distance / 400) * MAX_EYE_SHIFT;
         element.style.transform = `translate(${(dx / distance) * reach}px, ${(dy / distance) * reach}px)`;
+      };
+      if (renderedEyes.current) {
+        track(renderedEyes.current, -18, 54);
+        return;
+      }
+      EYES.forEach((eye, index) => {
+        const element = eyeRefs.current[index];
+        if (element) track(element, (eye.x1 + eye.x2) / 2, (eye.y1 + eye.y2) / 2);
       });
     };
 
@@ -59,7 +68,32 @@ export function Portrait({ format = "svg" }: { format?: string }) {
       window.removeEventListener("pointermove", onPointerMove);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [format]);
+
+  if (format === "3d") {
+    return (
+      <svg
+        viewBox="-800 -800 1600 1600"
+        role="img"
+        aria-label={PERSONAL_INFO.name}
+        className="intro-portrait w-full"
+      >
+        <g ref={faceRef} transform="translate(0 64) scale(1.1)">
+          <image href={portrait} x="-800" y="-800" width="1600" height="1600" />
+          <image
+            ref={renderedEyes}
+            href={eyes}
+            x="-800"
+            y="-800"
+            width="1600"
+            height="1600"
+            className="transition-transform duration-300 ease-out"
+            style={{ filter: "drop-shadow(0 9px 7px #431d1240)" }}
+          />
+        </g>
+      </svg>
+    );
+  }
 
   return (
     <svg
@@ -173,12 +207,12 @@ export function Portrait({ format = "svg" }: { format?: string }) {
 }
 
 const Avatar: FC = () => {
-  const [format, setFormat] = useState("svg");
+  const [format, setFormat] = useState<Format>("3d");
   return (
     <div className="mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none">
       <Portrait format={format} />
       <div className="flex justify-center gap-2 font-mono text-xs">
-        {["svg", "ascii"].map((mode) => (
+        {formats.map((mode) => (
           <button
             key={mode}
             type="button"
