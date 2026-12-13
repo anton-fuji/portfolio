@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
-/* トップページのアイコン由来の配色と書体 */
+/* 共通の配色と書体 */
 @theme {
   --color-ink: #0a0a0a;
-  --color-face: #f3f0eb;
-  --color-shade: #dcd5cf;
-  --color-blush: #e9d2cb;
+  --color-face: #f1f4ff;
+  --color-shade: #cbd4ef;
+  --color-blush: #c4afff;
+  --color-signal: #88c5ff;
   /* 見出し専用。ウェイトは 400 のみなので font-bold などと併用しない */
   --font-display: "Dela Gothic One", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   --font-geist:

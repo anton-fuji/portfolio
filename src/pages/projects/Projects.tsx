@@ -20,7 +20,7 @@ export interface Project {
   kind: "CLI Tool" | "Web App" | "Environment" | "Portfolio" | "Team Project";
   status?: "active" | "maintained" | "paused" | "archived" | "prototype";
   tags: string[];
-  demo?: "ghatop" | "gitviz";
+  demo?: "ghatop" | "dibo";
 }
 
 export const projectGroups: ProjectGroup[] = [
@@ -65,7 +65,6 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "gitviz",
-        demo: "gitviz",
         description: {
           ja: "Gitのコミット履歴をContributionグラフのようにターミナルで視覚化するCLIツール",
           en: "A CLI that visualizes Git commit history in the terminal like a contribution graph.",
@@ -77,6 +76,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "dibo",
+        demo: "dibo",
         description: {
           ja: ".dockerignoreファイルのテンプレートを生成するCLIツール",
           en: "A CLI that generates .dockerignore templates.",

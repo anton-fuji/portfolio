@@ -1,0 +1,194 @@
+.scene {
+  padding: 0 2.5rem;
+}
+.session {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  min-height: clamp(35rem, 68svh, 49rem);
+  padding-block: 2rem 1rem;
+}
+.print {
+  min-width: 0;
+}
+.print > button {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: crosshair;
+}
+.type-face,
+.face-fallback,
+.type-face canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.face-fallback img {
+  position: absolute;
+  width: 156%;
+  max-width: none;
+  left: -28%;
+  top: -23%;
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  width: min(100%, 15rem);
+  margin: 0.5rem auto 0;
+  font: 13px var(--font-mono);
+}
+.modes button {
+  min-height: 44px;
+  color: #a5abc0;
+}
+.modes button:hover {
+  color: var(--color-face);
+}
+.modes button:focus-visible {
+  outline: 1px dashed var(--color-signal);
+  outline-offset: -2px;
+}
+.modes button[aria-pressed="true"] {
+  color: var(--color-blush);
+}
+.modes::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(100% / 3);
+  height: 1.05rem;
+  translate: 0 -50%;
+  background:
+    linear-gradient(var(--color-signal) 0 0) left 7px center / 1px 100%,
+    linear-gradient(var(--color-signal) 0 0) right 7px center / 1px 100%,
+    linear-gradient(var(--color-signal) 0 0) left 7px top / 5px 1px,
+    linear-gradient(var(--color-signal) 0 0) left 7px bottom / 5px 1px,
+    linear-gradient(var(--color-signal) 0 0) right 7px top / 5px 1px,
+    linear-gradient(var(--color-signal) 0 0) right 7px bottom / 5px 1px;
+  background-repeat: no-repeat;
+}
+.print[data-mode="3d"] .modes::before {
+  translate: 100% -50%;
+}
+.print[data-mode="flat"] .modes::before {
+  translate: 200% -50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modes::before {
+    transition: translate 0.32s cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+  .modes button {
+    transition: color 0.2s;
+  }
+}
+.activity-line {
+  margin-top: clamp(1rem, 3vh, 2.25rem);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 1px 4px #0a0a0a,
+    0 0 10px #0a0a0a;
+}
+.activity-line a:hover {
+  color: var(--color-blush);
+}
+@media (min-width: 540px) {
+  .activity-line:has(a)::before {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: radial-gradient(circle, #abcaff4d 0.75px, transparent 1px) center/7px 2px;
+  }
+  .activity-line > span {
+    order: -1;
+  }
+}
+.identity {
+  min-width: 0;
+  container-type: inline-size;
+}
+.identity h1 {
+  font: 400 min(16cqi, 4.5rem)/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--color-face);
+  margin-bottom: 1.4rem;
+}
+.identity p + p {
+  margin: 0.85rem 0;
+  line-height: 1.95;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+.identity ul :is(a, button) {
+  color: #a5abc0;
+}
+.identity ul :is(a, button):hover {
+  color: white;
+}
+.workstation button {
+  cursor: pointer;
+}
+
+@media (max-width: 840px) {
+  .scene {
+    padding: 0 1.25rem;
+    width: 100%;
+    max-width: 35rem;
+    margin: auto;
+  }
+  .session {
+    grid-template-columns: 100%;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    min-height: 0;
+  }
+  .print {
+    margin: auto;
+    width: min(72vw, 32svh, 19rem);
+  }
+  .modes {
+    font-size: 0.75rem;
+    margin-top: 0;
+  }
+  .identity h1 {
+    margin-bottom: 0.8rem;
+  }
+  .identity p:first-of-type {
+    font-size: clamp(0.65rem, 3.1vw, 0.88rem);
+  }
+  .identity p + p {
+    margin: 0.4rem 0;
+  }
+  .activity-line {
+    margin-top: 0.8rem;
+    row-gap: 0.25rem;
+  }
+  .identity ul {
+    margin-top: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-eyes {
+    transform-origin: -18px 54px;
+    animation: wink 7.2s infinite;
+  }
+}
+@keyframes wink {
+  0%,
+  89%,
+  92%,
+  100% {
+    transform: none;
+  }
+  90.5% {
+    transform: rotate(16.5deg) scaleY(0.1) rotate(-16.5deg);
+  }
+}

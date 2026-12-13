@@ -1,0 +1,80 @@
+.ascii-wave {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  width: 100%;
+  height: clamp(16rem, 44svh, 34rem);
+  left: 0;
+  top: 46%;
+  mask-image: linear-gradient(
+    90deg,
+    #000d,
+    #0004 19%,
+    #0001 34%,
+    #000a 52%,
+    #0003 67%,
+    #0002 84%,
+    #0006
+  );
+}
+@media (max-width: 840px) {
+  .ascii-wave {
+    height: min(13rem, 26svh);
+    top: min(28svh, 17rem);
+    mask-image: linear-gradient(90deg, #0009, #0002 30%, #0001 70%, #0007);
+  }
+}
+.earth {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.46;
+  mask-image: linear-gradient(90deg, transparent 35%, #0003 55%, #0002 76%, black 94%);
+}
+.earth canvas {
+  position: absolute;
+  display: block;
+  width: clamp(36rem, min(91svh, 72vw), 70rem);
+  aspect-ratio: 1;
+  height: auto;
+  left: 83%;
+  top: 49%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 78%,
+    #af86ff14 97%,
+    #af86ff33 99.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(#0004, black 12%, black 64%, #0004 89%, transparent);
+}
+@media (max-width: 840px) {
+  .earth {
+    opacity: 0.32;
+    mask-image: linear-gradient(90deg, transparent 36%, #0002 68%, black);
+  }
+  .earth canvas {
+    width: min(115vw, 64svh);
+    left: 94%;
+    top: 43%;
+  }
+}
+
+/* 一覧では本文の下を暗くし、左右の余白に光を残す。 */
+.sky-subdued .earth {
+  opacity: 0.32;
+  mask-image: linear-gradient(90deg, transparent 36%, #0004 72%, black 98%);
+}
+.sky-subdued .ascii-wave {
+  mask-image: linear-gradient(90deg, #000a, #0002 22%, #0002 78%, #0006);
+}
+@media (max-width: 840px) {
+  .sky-subdued .earth {
+    opacity: 0.21;
+  }
+  .sky-subdued .ascii-wave {
+    opacity: 0.55;
+  }
+}

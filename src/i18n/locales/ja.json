@@ -14,10 +14,7 @@
     "close": "メニューを閉じる"
   },
   "home": {
-    "pause": "電車を止める",
-    "play": "電車を動かす",
     "allProjects": "すべての制作物",
-    "skyline": "ビル1棟が1週間。窓の明るさは日ごとの GitHub 活動量です。",
     "enter": "ホームへ",
     "title": "My Portfolio",
     "stackTitle": "Skills",

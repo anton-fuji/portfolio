@@ -302,12 +302,7 @@ export default function Header() {
           href="/"
           className="relative z-50 flex items-center gap-2 text-xl font-semibold text-face md:text-2xl"
         >
-          <svg
-            aria-hidden="true"
-            className="size-7 -rotate-12 text-blush"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
+          <svg aria-hidden="true" className="size-7 -rotate-12" viewBox="0 0 24 24" fill="#e9d2cb">
             <path d="M7 2h10v2h3v4h2v8h-2v3h-4v2H8v-2H4v-3H2V8h2V4h3z" />
             <path className="fill-ink" d="M7 10h2v5H7zM15 10h2v5h-2z" />
             <path fill="#c07b69" d="M4 15h3v2H4zM17 15h3v2h-3z" />

@@ -141,7 +141,7 @@ html:has(.mobile-terminal[open]) {
 .mobile-terminal {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
-  background-image: radial-gradient(ellipse at 90% 22%, #e9d2cb0d, transparent 55%);
+  background-image: radial-gradient(ellipse at 90% 22%, #9774ff14, transparent 55%);
 }
 
 .mobile-terminal .language-toggle {
@@ -187,7 +187,7 @@ html:has(.mobile-terminal[open]) {
   width: 0.5rem;
   margin: -0.25rem;
   background: var(--color-blush);
-  box-shadow: 0 0 12px #e9d2cb88;
+  box-shadow: 0 0 12px #c4afff88;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -509,7 +509,7 @@ html:has(.mobile-terminal[open]) {
 
 /* ふたご座（自分の星座）の線だけ、淡いピンクを灯す */
 [data-mine] .star-chart__line {
-  stroke: rgba(233, 210, 203, 0.55);
+  stroke: rgba(196, 175, 255, 0.55);
 }
 
 .star-chart__extra {
@@ -517,7 +517,7 @@ html:has(.mobile-terminal[open]) {
 }
 
 .star-chart__cluster:hover .star-chart__name {
-  color: #e9d2cb;
+  color: var(--color-blush);
 }
 
 .star-chart__label {
@@ -757,7 +757,7 @@ html:has(.mobile-terminal[open]) {
 
 .cert-orbit:hover .cert-orbit__title,
 .cert-orbit:focus-visible .cert-orbit__title {
-  color: #e9d2cb;
+  color: var(--color-blush);
 }
 
 .cert-orbit:hover .cert-orbit__arrow,

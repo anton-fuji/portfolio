@@ -21,7 +21,7 @@ type HoveredDay = {
   above: boolean;
 };
 
-const levelColors = ["bg-[#1a1918]", "bg-[#3a3734]", "bg-[#6f6b66]", "bg-[#b3ada7]", "bg-face"];
+const levelColors = ["bg-[#171924]", "bg-[#31446c]", "bg-[#598bd4]", "bg-[#a097ff]", "bg-blush"];
 
 function GitHubContributions({ initialData }: { initialData: ContributionData | null }) {
   const { t } = useTranslation();
@@ -234,13 +234,13 @@ function GitHubContributions({ initialData }: { initialData: ContributionData | 
             top: hoveredDay.top,
             transform: `translate(-50%, ${hoveredDay.above ? "-100%" : "0"})`,
           }}
-          className="pointer-events-none fixed z-50 max-w-[calc(100vw-1rem)] rounded-md border border-face/10 bg-[#1a1918] px-3 py-1.5 text-sm whitespace-nowrap text-face shadow-lg shadow-black/30"
+          className="pointer-events-none fixed z-50 max-w-[calc(100vw-1rem)] rounded-md border border-face/10 bg-[#171924] px-3 py-1.5 text-sm whitespace-nowrap text-face shadow-lg shadow-black/30"
         >
           {hoveredDay.text}
           <span
             aria-hidden="true"
             className={`absolute left-1/2 h-0 w-0 -translate-x-1/2 border-[5px] border-transparent ${
-              hoveredDay.above ? "top-full border-t-[#1a1918]" : "bottom-full border-b-[#1a1918]"
+              hoveredDay.above ? "top-full border-t-[#171924]" : "bottom-full border-b-[#171924]"
             }`}
           />
         </div>

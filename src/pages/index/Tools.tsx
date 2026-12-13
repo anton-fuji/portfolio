@@ -1,30 +1,34 @@
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
+import dibo from "../../assets/demos/dibo.webp";
 import enDemo from "../../assets/demos/ghatop-en.mp4";
 import enPoster from "../../assets/demos/ghatop-en.webp";
 import jaDemo from "../../assets/demos/ghatop-ja.mp4";
 import jaPoster from "../../assets/demos/ghatop-ja.webp";
-import gitviz from "../../assets/demos/gitviz.webp";
 import { useTranslation } from "../../i18n";
 import { projectGroups } from "../projects/Projects";
 
 const demos = projectGroups.flatMap((group) => group.projects).filter((project) => project.demo);
 
 export default function Tools() {
-  const { language, t, text } = useTranslation();
   const [active, setActive] = useState(demos[0]);
+  const { language, t, text } = useTranslation();
   return (
-    <section aria-labelledby="cli-title" className="px-5 sm:px-8 lg:px-10">
+    <section aria-labelledby="cli-title" id="tools" className="scroll-mt-28 px-5 sm:px-8 lg:px-10">
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
         <h2
           id="cli-title"
-          className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-none tracking-tight text-face"
+          className="font-display text-[clamp(2rem,4.5vw,3rem)] leading-none tracking-[-0.01em] text-face"
         >
           CLI tools
         </h2>
-        <a href="/projects" className="inline-flex items-center gap-2 font-mono text-sm text-blush">
-          {t.home.allProjects}
+        <a
+          href="/projects"
+          aria-label={`more — ${t.home.allProjects}`}
+          className="inline-flex items-center gap-2 font-mono text-sm text-blush"
+        >
+          more
           <ArrowUpRight size={16} />
         </a>
       </div>
@@ -41,7 +45,7 @@ export default function Tools() {
               >
                 <ChevronRight
                   size={18}
-                  className="text-[#ffb888] opacity-0 group-aria-pressed:opacity-100"
+                  className="text-signal opacity-0 group-aria-pressed:opacity-100"
                 />
                 {project.name}
                 <span className="ml-auto hidden pr-2 text-xs text-face/60 md:block">
@@ -64,7 +68,7 @@ export default function Tools() {
             </a>
           </div>
         </div>
-        <div className="grid aspect-[1200/610] min-w-0 items-center overflow-hidden rounded-lg border border-face/15 bg-[#0c1219]">
+        <div className="grid aspect-[1200/610] min-w-0 items-center overflow-hidden">
           {active.demo === "ghatop" ? (
             <video
               key={language}
@@ -77,14 +81,16 @@ export default function Tools() {
               preload="none"
               poster={language === "ja" ? jaPoster : enPoster}
               src={language === "ja" ? jaDemo : enDemo}
-              className="block w-full"
+              className="block size-full border border-face/15 bg-[#0c1219]"
             />
           ) : (
             <img
               loading="lazy"
-              src={gitviz}
-              alt={text(active.description)}
-              className="block w-full"
+              src={dibo}
+              alt={active.name}
+              width="1280"
+              height="698"
+              className="mx-auto block w-[68%] md:w-[64%]"
             />
           )}
         </div>

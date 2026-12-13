@@ -31,16 +31,7 @@ html:has(.intro-gate[open]) {
 .intro-sky {
   position: absolute;
   inset: 0;
-  background-color: var(--color-ink);
-  background-image:
-    radial-gradient(circle, #f3f0eb45 0.8px, transparent 1px),
-    radial-gradient(circle, #e9d2cb55 0.65px, transparent 1px);
-  background-size:
-    127px 163px,
-    191px 107px;
-  background-position:
-    23px 37px,
-    0 0;
+  background: var(--color-ink);
   color: var(--color-blush);
 }
 .intro-sky svg {
@@ -92,7 +83,7 @@ html:has(.intro-gate[open]) {
   outline: none;
 }
 .intro-enter:focus-visible .intro-cursor {
-  box-shadow: 0 0 10px #e9d2cb55;
+  box-shadow: 0 0 10px #c4afff55;
 }
 .intro-gate[data-phase="ready"] .intro-glyphs {
   display: block;
