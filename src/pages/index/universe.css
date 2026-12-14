@@ -161,9 +161,6 @@
   .identity h1 {
     margin-bottom: 0.8rem;
   }
-  .identity p:first-of-type {
-    font-size: clamp(0.65rem, 3.1vw, 0.88rem);
-  }
   .identity p + p {
     margin: 0.4rem 0;
   }
