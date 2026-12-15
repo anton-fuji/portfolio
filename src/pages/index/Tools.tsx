@@ -2,10 +2,7 @@ import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 import dibo from "../../assets/demos/dibo.webp";
-import enDemo from "../../assets/demos/ghatop-en.mp4";
-import enPoster from "../../assets/demos/ghatop-en.webp";
-import jaDemo from "../../assets/demos/ghatop-ja.mp4";
-import jaPoster from "../../assets/demos/ghatop-ja.webp";
+import ghatop from "../../assets/demos/ghatop.webp";
 import { useTranslation } from "../../i18n";
 import { projectGroups } from "../projects/Projects";
 
@@ -13,7 +10,7 @@ const demos = projectGroups.flatMap((group) => group.projects).filter((project) 
 
 export default function Tools() {
   const [active, setActive] = useState(demos[0]);
-  const { language, t, text } = useTranslation();
+  const { t, text } = useTranslation();
   return (
     <section aria-labelledby="cli-title" id="tools" className="scroll-mt-28 px-5 sm:px-8 lg:px-10">
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
@@ -69,30 +66,12 @@ export default function Tools() {
           </div>
         </div>
         <div className="grid aspect-[1200/610] min-w-0 items-center overflow-hidden">
-          {active.demo === "ghatop" ? (
-            <video
-              key={language}
-              aria-label={text(active.description)}
-              width="1200"
-              height="610"
-              controls
-              muted
-              playsInline
-              preload="none"
-              poster={language === "ja" ? jaPoster : enPoster}
-              src={language === "ja" ? jaDemo : enDemo}
-              className="block size-full border border-face/15 bg-[#0c1219]"
-            />
-          ) : (
-            <img
-              loading="lazy"
-              src={dibo}
-              alt={active.name}
-              width="1280"
-              height="698"
-              className="mx-auto block w-[68%] md:w-[64%]"
-            />
-          )}
+          <img
+            loading="lazy"
+            src={active.demo === "ghatop" ? ghatop : dibo}
+            alt={active.name}
+            className="mx-auto block aspect-[1280/698] w-[68%] object-contain md:w-[64%]"
+          />
         </div>
       </div>
     </section>
